@@ -10,6 +10,10 @@
   --red: #c93a30;
   --red-text: #b02c23;
   --edge: clamp(20px, 4vw, 120px);
+  --nav: 64px;   /* height of the header tab */
+  --rim: 8px;    /* warm edge around the hero */
+  --join: 22px;  /* curve where the tab meets that line */
+  --frame: 6px;  /* white line around the hero */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -43,14 +47,21 @@ h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 650; font-stretch: 92%; 
 .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 6px 28px 4px; border: 0; border-radius: 6px; background: var(--red); color: var(--white); font-size: 1.1875rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .cta:hover { background: #a92d24; }
 
-/* Header. White, because the logo file has a white background. */
-.site-header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); }
-.header-row { display: flex; align-items: center; gap: 12px; min-height: 68px; }
+/* Header: a white tab that hangs from the hero's frame and stays at the top as you scroll. */
+.site-header { position: sticky; top: 0; z-index: 10; width: fit-content; min-width: min(100% - 56px, 68vw); max-width: calc(100% - 56px); height: var(--nav); margin: var(--rim) auto 0; padding-inline: 16px; background: var(--white); border-radius: 0 0 24px 24px; filter: drop-shadow(0 6px 14px rgb(20 40 70 / .09)); }
+.site-header:has(+ main > .request) { margin-top: 0; }
+/* The curved joins on each side of the tab. */
+.site-header::before, .site-header::after { content: ''; position: absolute; top: 0; width: var(--join); height: calc(var(--join) + var(--frame)); pointer-events: none; }
+.site-header::before { right: calc(100% - 1px); background: radial-gradient(circle at 0 100%, transparent calc(var(--join) - .5px), var(--white) var(--join)); }
+.site-header::after { left: calc(100% - 1px); background: radial-gradient(circle at 100% 100%, transparent calc(var(--join) - .5px), var(--white) var(--join)); }
+.header-row { display: flex; align-items: center; gap: 12px; height: 100%; }
+.nav-cta { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; min-height: 44px; padding: 3px 18px 1px; border-radius: 14px; background: var(--ink); color: var(--white); font-size: 1rem; font-weight: 550; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.nav-cta svg { flex: none; margin-top: -2px; }
+.nav-cta:hover { background: #3a3937; }
 .logo { display: flex; align-items: center; min-height: 44px; width: 128px; margin-left: -12px; }
 /* The logo file has wide empty margins. This crops them without touching the file. */
 .logo img { width: 100%; aspect-ratio: 2.75; object-fit: cover; object-position: 50% 53%; }
 .site-header nav { display: none; }
-.site-header .cta { margin-left: auto; min-height: 46px; padding: 4px 16px 2px; font-size: 1rem; }
 
 /* The drawn floor. Everything is sized from the floor itself (--u), so it fits any space. */
 .floor { position: relative; container-type: size; overflow: hidden; background: var(--paper) radial-gradient(#cfccc5 1px, transparent 1.5px) 0 0 / 1.5rem 1.5rem; }
@@ -76,9 +87,27 @@ h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 650; font-stretch: 92%; 
 .top { fill: var(--f); stroke: var(--s); }
 .art text { fill: var(--c); }
 
-/* Hero: words on one side, the floor on the other, right to the edge. */
-.hero-copy { display: grid; gap: 1.75rem; align-content: center; padding: clamp(36px, 6vw, 96px) var(--edge); }
-.hero-copy .note { margin-top: 10px; }
+/* Hero: one framed scene, with the words and the first form field on the dark wall. */
+.hero { margin-top: calc(-1 * (var(--nav) + var(--rim))); padding: var(--rim); background: #ecd3b4; }
+.hero-frame { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; min-height: max(640px, calc(100svh - 2 * var(--rim))); padding: calc(var(--nav) + clamp(32px, 6.5svh, 84px)) 20px 24px; border: var(--frame) solid var(--white); border-radius: 30px; overflow: hidden; background: #171310; color: var(--white); text-align: center; }
+.hero-scene { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+/* Darkens the wall behind the words so white text stays readable. */
+.hero-frame::before { content: ''; position: absolute; inset: 0 0 auto; z-index: -1; height: 34rem; background: radial-gradient(closest-side, rgb(18 14 11 / .5), rgb(18 14 11 / .3) 55%, transparent); }
+.hero-copy { display: grid; justify-items: center; }
+.hero h1 { font-size: clamp(2.5rem, min(5.2vw, 9.4svh), 7rem); line-height: 1.02; font-weight: 550; font-stretch: 100%; letter-spacing: -.035em; }
+.hero .lead { margin-top: 14px; max-width: 46ch; font-size: clamp(1.125rem, 1.45vw, 1.5rem); text-wrap: balance; }
+.start { width: min(100%, 34rem); margin-top: clamp(18px, 3svh, 32px); padding: 8px; border-radius: 26px; background: var(--white); color: var(--ink); box-shadow: 0 12px 34px rgb(0 0 0 / .35); }
+.start-row { display: flex; gap: 8px; }
+.start input { flex: 1; min-width: 0; min-height: 52px; padding: 5px 20px 2px; border: 1.5px solid #8b867e; border-radius: 20px; background: #f4f3f1; color: var(--ink); }
+.start input::placeholder { color: #66625c; opacity: 1; }
+.start button { min-height: 52px; padding: 4px 22px 2px; border: 0; border-radius: 20px; background: var(--red); color: var(--white); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.start button:hover { background: #a92d24; }
+.start p { padding: 9px 12px 4px; font-size: 1rem; line-height: 1.35; }
+.hero-pill { margin-top: auto; padding: 9px 20px 6px; border: 1px solid rgb(255 255 255 / .35); border-radius: 99px; background: rgb(18 14 11 / .82); font-size: 1.0625rem; line-height: 1.3; }
+
+/* The same Saturday, on the drawn floor */
+.live { display: grid; }
+.live-copy { padding: clamp(56px, 7vw, 120px) var(--edge) clamp(32px, 4vw, 64px); align-self: center; }
 .hero-floor { background: var(--paper); display: grid; grid-template-rows: 1fr auto; }
 .hero-floor .floor { height: 112vw; max-height: 620px; }
 .hour { padding: 14px var(--edge) 28px; }
@@ -112,7 +141,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 4px sol
 .how-head { display: grid; gap: 20px; }
 .how-head .intro { margin-top: 0; }
 .night { margin-top: clamp(32px, 5vw, 88px); display: flex; flex-direction: column-reverse; }
-.stage-side { position: sticky; top: 68px; z-index: 2; }
+.stage-side { position: sticky; top: var(--nav); z-index: 2; }
 .stage { position: relative; height: clamp(270px, 44svh, 440px); overflow: hidden; background: var(--paper); border-block: 1px solid var(--line); }
 .stage .floor { position: absolute; inset: 0; }
 .stage .plan { --u: min(21cqw, 26cqh); }
@@ -171,11 +200,37 @@ button.t[aria-pressed=true] .t-label { background: var(--ink); color: var(--whit
 .legend div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 14px; align-items: start; }
 .legend dd { line-height: 1.35; padding-top: 4px; }
 
+/* Outlets. Tables glide to their new places when you switch. */
+.outlets { margin-top: clamp(32px, 4vw, 72px); display: grid; gap: 28px; }
+.outlet-floor { height: 112vw; max-height: 720px; border-radius: 8px; }
+.outlet-side { display: grid; gap: 28px; align-content: start; }
+.roles { border: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.roles legend { font-weight: 400; color: var(--soft); }
+.roles label { position: relative; display: grid; place-items: center; min-height: 50px; padding: 8px 10px 5px; border: 1.5px solid var(--ink); border-radius: 6px 0 0 6px; line-height: 1.15; font-weight: 600; text-align: center; cursor: pointer; transition: background-color .2s, color .2s; }
+.roles label + label { border-left: 0; border-radius: 0 6px 6px 0; }
+.roles input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.roles label:has(:checked) { background: var(--ink); color: var(--white); }
+.roles label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; z-index: 1; }
+.place { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; width: 100%; padding: 18px 0 14px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.places li:last-child .place { border-bottom: 1px solid var(--line); }
+.place b { font-size: clamp(1.7rem, 2.7vw, 3.2rem); font-stretch: 82%; line-height: 1; color: #6b6761; transition: color .2s, translate .3s; }
+.place:hover b, .place[aria-pressed=true] b { color: var(--ink); }
+.place[aria-pressed=true] { box-shadow: inset 5px 0 var(--ink); }
+.place-now { grid-column: 1; color: var(--soft); transition: translate .3s; }
+.place[aria-pressed=true] :is(b, .place-now) { translate: 16px; }
+.place-flag { grid-area: 1 / 2 / 3; padding: 5px 9px 3px; border-radius: 5px; background: var(--red); color: var(--white); font-weight: 600; font-size: 1rem; line-height: 1.2; }
+.locked .place:disabled { cursor: not-allowed; }
+.locked .place:disabled b { color: #6b6761; text-decoration: line-through; text-decoration-thickness: 2px; }
+.locked .place:disabled .place-flag { display: none; }
+.rights div { display: flex; justify-content: space-between; gap: 16px; padding-block: 8px 6px; }
+.rights dt { color: var(--soft); }
+.rights dd { font-weight: 650; }
+
 /* Guests and restaurants */
 .lines > li, .rows li { padding-block: clamp(22px, 2vw, 40px); border-top: 1px solid var(--line); }
 .lines h3, .rows h3 { font-size: clamp(1.6rem, 2.5vw, 3rem); font-stretch: 84%; line-height: 1.05; text-wrap: balance; }
 .lines p, .rows p, .later li p { margin-top: 10px; color: var(--soft); max-width: 56ch; }
-#restaurants { padding-top: 0; }
+#guests, #restaurants { padding-top: 0; }
 .refund { margin-top: 24px; padding: clamp(18px, 1.8vw, 36px); border-radius: 8px; background: var(--paper); }
 .refund .refund-now { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0; max-width: none; color: var(--ink); }
 .refund-now b { font-size: clamp(1.9rem, 3vw, 3.6rem); font-stretch: 82%; line-height: 1; }
@@ -264,20 +319,14 @@ textarea { resize: vertical; }
   .pair { grid-template-columns: 1fr 1fr; }
   .choices { grid-template-columns: repeat(4, 1fr); }
   .later ul { grid-template-columns: 1fr 1fr; }
-  .hero-floor .floor, #floor { height: 72vw; max-height: 640px; }
+  .hero-floor .floor, #floor, .outlet-floor { height: 72vw; max-height: 640px; }
 }
 @media (min-width: 900px) {
-  .header-row { min-height: 5rem; }
+  :root { --nav: 4.25rem; }
+  .site-header { padding-inline: 24px 14px; }
   .logo { width: 9.4rem; }
-  .site-header nav { display: block; margin-left: auto; }
-  .site-header nav ul { display: flex; gap: clamp(18px, 2.4vw, 56px); }
-  .site-header nav a { display: flex; align-items: center; min-height: 44px; font-size: 1.0625rem; text-decoration: none; }
-  .site-header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
-  .site-header .cta { margin-left: clamp(6px, 2vw, 32px); padding-inline: 20px; font-size: 1.0625rem; }
-
-  h1 { font-size: min(7.6vw, 17svh); }
-  .hero { display: grid; grid-template-columns: 46fr 54fr; min-height: calc(100svh - 5rem); }
-  .hero-copy { gap: clamp(24px, 3vw, 60px); padding-block: clamp(24px, 3vw, 72px); padding-right: 2vw; }
+  h1 { font-size: min(6.9vw, 13svh); }
+  .live { grid-template-columns: 40fr 60fr; min-height: min(46rem, 88svh); border-top: 1px solid var(--line); }
   .hero-floor .floor { height: auto; max-height: none; min-height: 380px; }
   .hour { padding: 10px var(--edge) 28px 3vw; }
 
@@ -291,12 +340,13 @@ textarea { resize: vertical; }
   .night { display: grid; grid-template-columns: 42fr 58fr; align-items: start; }
   .steps { padding: 0 3vw 0 var(--edge); }
   .step { min-height: 82svh; }
-  .stage-side { top: 5rem; }
-  .stage { height: calc(100svh - 5rem); border-right: 0; }
+  .stage { height: calc(100svh - var(--nav)); border-right: 0; }
   .card { right: 7%; width: min(44%, 24rem); }
 
   .demo { grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 560px); }
-  #floor { height: clamp(520px, 74svh, 1100px); max-height: none; }
+  #floor, .outlet-floor { height: clamp(520px, 74svh, 1100px); max-height: none; }
+  .outlets { grid-template-columns: 5fr 8fr; gap: clamp(32px, 4vw, 100px); }
+  .outlet-floor { margin-right: calc(var(--edge) * -1); border-radius: 8px 0 0 8px; }
   .later ul { grid-template-columns: repeat(4, 1fr); }
   .closing .wrap { grid-template-columns: 1fr 1fr; }
   .footer-main { grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 160px); align-items: start; }
@@ -304,12 +354,55 @@ textarea { resize: vertical; }
   .yours { width: 100%; }
   .request-grid { grid-template-columns: 5fr 6fr; gap: clamp(40px, 7vw, 180px); align-items: start; }
 }
+/* On small screens the floor comes straight after the outlet buttons, so a tap shows its result. */
+@media (max-width: 899px) {
+  .outlet-side { display: contents; }
+  .rights { order: 1; }
+}
 /* Phones on their side: too short to keep the stage pinned over the text. */
 @media (max-width: 899px) and (max-height: 520px) {
   .stage-side { position: static; }
   .step { min-height: 0; padding-block: 28px; }
 }
 @media (max-width: 380px) { .logo { width: 112px; } }
-@media (max-width: 340px) { .site-header .cta { padding-inline: 12px; } }
+/* On phones the text scrolls behind the stage, so cover the gap beside the header tab. */
+@media (max-width: 899px) {
+  .night { margin-top: calc(var(--nav) + 8px); }
+  .stage-side::before { content: ''; position: absolute; inset: auto 0 100%; height: var(--nav); background: var(--white); }
+}
+@media (max-width: 480px) {
+  .site-header { padding-inline: 12px 8px; }
+  .nav-cta { padding-inline: 13px; }
+  .nav-cta svg { display: none; }
+  .start-row { flex-direction: column; }
+}
+/* The links need room beside the logo and the button. */
+@media (min-width: 1080px) {
+  .site-header nav { display: block; margin-inline: auto; }
+  .site-header nav ul { display: flex; gap: clamp(14px, 1.9vw, 44px); }
+  .site-header nav a { display: flex; white-space: nowrap; align-items: center; min-height: 44px; font-size: 1.0625rem; text-decoration: none; }
+  .site-header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .nav-cta { margin-left: clamp(6px, 1.4vw, 28px); }
+
+}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Small screens: an even tint behind the words, and tighter corners so the tab fits the frame. */
+@media (max-width: 899px) {
+  .hero-frame::before { height: 30rem; background: linear-gradient(rgb(18 14 11 / .5) 60%, transparent); }
+}
+@media (max-width: 480px) {
+  :root { --join: 12px; }
+  .hero-frame { border-radius: 18px; }
+}
+
+/* Tall screens: lower the photo so the lamp and table sit below the form. The wall colour fills the gap. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero-scene { inset: 14% 0 auto; mask-image: linear-gradient(transparent, #000 22%); }
+}
+
+/* Short laptop screens: let the hero run past the fold so the form never covers the lamp. */
+@media (min-width: 900px) {
+  .hero-frame { min-height: max(800px, 56vw, calc(100svh - 2 * var(--rim))); }
+}

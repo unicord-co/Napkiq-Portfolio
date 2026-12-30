@@ -58,6 +58,34 @@ export function summary(minute: number) {
   return `${seated} seated, ${free} free`;
 }
 
+// ─── Outlets: one owner, three made-up places ────────────────────────────────
+type Spot = [x: number, y: number, state: State, guests?: number];
+export const outlets: { name: string; spots: Record<number, Spot> }[] = [
+  { name: 'Station Road', spots: {
+    1: [13, 16, 'occupied', 2], 2: [37, 16, 'reserved'], 3: [62, 16, 'occupied', 3], 6: [87, 16, 'available'],
+    4: [17, 48, 'conflict', 4], 5: [51, 48, 'occupied', 6], 7: [85, 48, 'occupied', 4],
+    8: [22, 80, 'occupied', 5], 9: [56, 80, 'reserved'], 10: [83, 80, 'occupied', 2],
+  } },
+  { name: 'Lake View', spots: {
+    5: [24, 16, 'occupied', 5], 2: [59, 16, 'available'], 6: [86, 16, 'late'],
+    8: [50, 48, 'reserved'],
+    4: [16, 80, 'occupied', 4], 9: [50, 80, 'occupied', 2], 7: [84, 80, 'available'],
+  } },
+  { name: 'College Gate', spots: {
+    1: [18, 27, 'available'], 3: [50, 27, 'occupied', 2], 6: [82, 27, 'occupied', 4],
+    4: [18, 69, 'available'], 10: [50, 69, 'held'], 9: [82, 69, 'occupied', 2],
+  } },
+];
+export const FRANCHISE = 1; // the outlet the example franchise owner runs
+export function tally(i: number) {
+  const now = Object.values(outlets[i].spots);
+  return {
+    seated: now.filter(([, , , guests]) => guests).length,
+    free: now.filter(([, , state]) => state === 'available').length,
+    attention: now.filter(([, , state]) => state === 'conflict' || state === 'late').length,
+  };
+}
+
 // ─── Demo: the same floor at 9:30 pm ─────────────────────────────────────────
 export interface Table {
   id: number;

@@ -3,7 +3,7 @@ import Site from '../layouts/Site.astro';
 import Cta from '../components/Cta.astro';
 import Plan from '../components/Plan.astro';
 import TableArt from '../components/TableArt.astro';
-import { layout, at, clock, summary, START, tables, states, order, describe } from '../lib/floor';
+import { layout, at, clock, summary, START, tables, states, order, describe, outlets, tally } from '../lib/floor';
 
 const first = tables.find((t) => t.state === 'conflict')!;
 
@@ -21,6 +21,7 @@ const night = [
 ];
 
 const guest = [
+  ['Find somewhere new to eat', 'Where to tonight? Guests discover restaurants in the app, so your next booking can come from someone who’s never been in.'],
   ['Pick the exact table', 'Is it a birthday, a date or a business lunch? AC, non-AC or outdoor? Guests choose the occasion, the zone and the table. If they’re not sure, Napkiq suggests one that fits the party.'],
   ['Pay online to make it theirs', 'Guests pay through Razorpay when they book, so the table is really theirs. You set the booking fee for each outlet, and it can be zero.'],
   ['Order food before they arrive', 'Hungry already? They can choose dishes ahead. The kitchen only gets the order when they check in.'],
@@ -29,9 +30,10 @@ const guest = [
 const restaurant = [
   ['See every table without walking the room', 'Who’s seated? Who’s due? What’s free? One live floor map answers for every outlet you run.'],
   ['Check guests in with one tap', 'Did they order ahead? The kitchen ticket goes out at the same moment.'],
-  ['Spot a double booking before the guests do', 'You get an alert when one party is still seated and the next is due. Move the new party, ask them to wait, or give the first more time. Your team always makes the call.'],
-  ['Decide how late is too late', 'Ten minutes? Thirty? Set how long each outlet waits and what happens after that. Napkiq marks the late tables for you.'],
+  ['Spot a double booking before the guests do', 'When one party is still seated and the next is due, you get an alert nobody can ignore. Move the new party, ask them to wait, or give the first more time. Your team always makes the call.'],
+  ['Decide how late is too late', 'Ten minutes? Thirty? Set the wait and any late charge once. Napkiq then applies the same rule every night, whoever’s on shift.'],
   ['Bill from any counter', 'Every billing screen shows the same open tables, so nobody queues for the one computer that has the bill.'],
+  ['Hand over a complete GST bill', 'Your logo, GSTIN and FSSAI number are on it, with every item, add-on, discount and tax.'],
 ];
 
 const planned = [
@@ -39,6 +41,9 @@ const planned = [
   ['WhatsApp marketing', 'Send your guests offers and updates.'],
   ['Restaurant inventory', 'Know what’s in stock at each outlet.'],
   ['Recipe management', 'Serve the same dish from every kitchen.'],
+  ['Central kitchen', 'Send supplies from one kitchen to all your outlets.'],
+  ['Vendor management', 'Keep track of your suppliers in one place.'],
+  ['Document vault', 'Keep licences and compliance papers together.'],
 ];
 
 const faqs = [
@@ -54,13 +59,29 @@ const faqs = [
   description="See a Saturday night run from one screen: table booking, live floor and billing for restaurants and cafés in India. In development. Request early access."
 >
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 id="hero-title">Run your restaurant from one screen.</h1>
-      <p class="lead">Who’s booked, who’s seated, who’s ready to pay? Napkiq is the restaurant operating platform that shows you, at every outlet.</p>
-      <div>
-        <Cta />
-        <p class="note">We’re still building it, so it’s not on sale yet.</p>
+    <div class="hero-frame">
+      <img class="hero-scene" src="/images/hero-restaurant.webp" alt="A table set for two with a glowing red lamp, in a restaurant at night" width="1672" height="941" fetchpriority="high" />
+      <div class="hero-copy">
+        <h1 id="hero-title">Run your restaurant <br />from one screen.</h1>
+        <p class="lead">Napkiq is the restaurant operating platform that shows you who’s booked, who’s seated and who’s ready to pay.</p>
+        <!-- Opens the early access form with the name filled in. Nothing is sent from here. -->
+        <form class="start" action="/products/napkiq/early-access" method="get">
+          <div class="start-row">
+            <label class="sr" for="start-name">Your restaurant’s name</label>
+            <input id="start-name" name="business" maxlength="150" autocomplete="organization" placeholder="Your restaurant’s name" />
+            <button type="submit">Request access <span aria-hidden="true">→</span></button>
+          </div>
+          <p>Start your early access request. We’re still building, so it’s not on sale yet.</p>
+        </form>
       </div>
+      <p class="hero-pill">Table booking · Live floor · Billing</p>
+    </div>
+  </section>
+
+  <section class="live" aria-labelledby="live-title">
+    <div class="live-copy">
+      <h2 id="live-title">Drag your way through Saturday night.</h2>
+      <p class="intro">Move the clock and watch tables fill, clash and clear. By 9:30 pm, table 4 needs you.</p>
     </div>
     <div class="hero-floor">
       <div class="floor" aria-hidden="true"><Plan looks={Object.fromEntries(layout.map((t) => [t.id, at(t.id, START)]))} /></div>
@@ -81,11 +102,12 @@ const faqs = [
 
   <section class="band problem" aria-labelledby="problem-title">
     <div class="wrap split">
-      <h2 id="problem-title" class="side">You’ve worked this Saturday.</h2>
+      <h2 id="problem-title" class="side">Your Saturday runs on someone’s memory.</h2>
       <ul>
         <li>Tonight’s bookings? Somewhere in three WhatsApp chats.</li>
         <li>Two families walk in. Both were promised the same table.</li>
-        <li>It’s past 7:30, and you’re still guarding six empty seats.</li>
+        <li>It’s past 7:30, and six seats are still empty. How long do you wait? Depends who’s on shift.</li>
+        <li>They’ve cancelled. Do they get a refund? Ask the manager.</li>
         <li>“Any table free?” You walk the whole room to find out.</li>
       </ul>
     </div>
@@ -173,6 +195,45 @@ const faqs = [
           <div><dt class="tag" data-state={s}>{states[s].label}</dt><dd>{states[s].meaning}</dd></div>
         ))}
       </dl>
+    </div>
+  </section>
+
+  <section class="band" id="outlets" aria-labelledby="outlets-title">
+    <div class="wrap">
+      <div class="how-head">
+        <h2 id="outlets-title">Can’t be at every outlet? See every floor.</h2>
+        <p class="intro">In the first version, you’ll switch between outlets and see each floor as it is right now. Does a franchise owner run one of them? They’ll see that one and nothing else. Try both views. These outlets are made up.</p>
+      </div>
+      <div class="outlets">
+        <div class="outlet-side">
+          <fieldset class="roles">
+            <legend>Look as</legend>
+            <label><input type="radio" name="role" value="owner" checked disabled /><span>The owner</span></label>
+            <label><input type="radio" name="role" value="franchise" disabled /><span>A franchise owner</span></label>
+          </fieldset>
+          <ul class="places">
+            {outlets.map((o, i) => {
+              const t = tally(i);
+              return (
+                <li><button type="button" class="place" data-i={i} aria-pressed={String(i === 0)} disabled>
+                  <b>{o.name}</b>
+                  <span class="place-now">{t.seated} seated, {t.free} free</span>
+                  {t.attention > 0 && <span class="place-flag">{t.attention} needs you</span>}
+                </button></li>
+              );
+            })}
+          </ul>
+          <dl class="rights">
+            <div><dt>Sees</dt><dd data-owner="Every outlet" data-franchise="Lake View only">Every outlet</dd></div>
+            <div><dt>Sets occasion prices</dt><dd data-owner="Yes" data-franchise="No">Yes</dd></div>
+            <div><dt>Sets default discounts</dt><dd data-owner="Yes" data-franchise="No">Yes</dd></div>
+          </dl>
+          <p class="sr" id="outlet-say" role="status"></p>
+        </div>
+        <div class="floor outlet-floor" aria-hidden="true">
+          <Plan looks={Object.fromEntries(Object.entries(outlets[0].spots).map(([id, [, , state, guests = 0]]) => [id, { state, label: states[state].label, guests }]))} />
+        </div>
+      </div>
     </div>
   </section>
 

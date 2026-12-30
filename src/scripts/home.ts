@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { layout, at, clock, summary, START } from '../lib/floor';
 import { setTable, seat, tableIn, still } from './plan';
 import './demo';
+import './outlets';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s)!;
