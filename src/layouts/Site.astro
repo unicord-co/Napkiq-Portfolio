@@ -1,9 +1,9 @@
 ---
-import '@fontsource-variable/anek-latin/wdth.css';
+import '@fontsource-variable/manrope';
 import '../styles/site.css';
 import Footer from '../components/Footer.astro';
-interface Props { title: string; description: string; showCta?: boolean }
-const { title, description, showCta = true } = Astro.props;
+interface Props { title: string; description: string; showCta?: boolean; intro?: boolean }
+const { title, description, showCta = true, intro = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -17,6 +17,15 @@ const { title, description, showCta = true } = Astro.props;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="/images/logo-circle.png" />
+    {intro && (
+      <script is:inline>
+        // Hides the hero before the first paint so home.ts can bring it in. If that never loads, show it anyway.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('opening');
+          setTimeout(() => document.documentElement.classList.remove('opening'), 4000);
+        }
+      </script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

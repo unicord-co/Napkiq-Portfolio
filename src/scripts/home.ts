@@ -1,13 +1,47 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import { layout, at, clock, summary, START } from '../lib/floor';
 import { setTable, seat, tableIn, still } from './plan';
 import './demo';
 import './outlets';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s)!;
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
+
+// ─── Opening: photo, navbar, then the words ──────────────────────────────────
+if (document.documentElement.classList.contains('opening')) {
+  const scene = $<HTMLImageElement>('.hero-scene');
+  const words = SplitText.create('.hero h1', { type: 'words' });
+  document.documentElement.classList.remove('opening'); // from() hides each part again before the next paint
+
+  // Long, soft easing and only transform and opacity, so every frame is cheap to draw.
+  const parts = [scene, '.site-header', words.words, '.hero .lead', '.hero-pill'];
+  gsap.set(parts, { willChange: 'transform, opacity' });
+
+  // The photo waits until it has loaded, so the zoom is never spent on an empty frame.
+  const zoom = gsap.timeline({ paused: true })
+    .from(scene, { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
+    .from(scene, { scale: 1.12, duration: 2.6, ease: 'expo.out' }, 0);
+
+  const rest = gsap.timeline({ paused: true, defaults: { duration: 1.3, ease: 'expo.out' } })
+    .from('.site-header', { yPercent: -130 }, 0.1)
+    .from($$('.logo, .site-header li, .nav-cta'), { opacity: 0, y: -10, duration: 1, stagger: 0.045 }, 0.45)
+    .from(words.words, { opacity: 0, y: 36, stagger: 0.07 }, 0.35)
+    .from('.hero .lead', { opacity: 0, y: 24 }, 0.8)
+    .from('.hero-pill', { opacity: 0, y: 20 }, 1);
+
+  const loaded = scene.decode().catch(() => {});
+  const ready = Promise.race([loaded, new Promise((done) => setTimeout(done, 600))]);
+  // Start once the rest of this file has run, so setup work can't cause a stutter.
+  ready.then(() => requestAnimationFrame(() => rest.play()));
+  loaded.then(() => requestAnimationFrame(() => zoom.play()));
+  Promise.all([zoom, rest]).then(() => {
+    words.revert();
+    gsap.set([scene, '.site-header', '.hero .lead', '.hero-pill', ...$$('.logo, .site-header li, .nav-cta')], { clearProps: 'transform,opacity,willChange' });
+  });
+}
 
 // ─── Hero: drag through Saturday ─────────────────────────────────────────────
 {
@@ -131,7 +165,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
 
   $$('.problem li').forEach((li) => gsap.fromTo(li, { color: '#6f6b65' }, { color: '#1e1e1e', ease: 'none', scrollTrigger: { trigger: li, start: 'top 80%', end: 'top 50%', scrub: true } }));
 
-  ScrollTrigger.batch('.lines > li, .rows li, .later li, .testers li, .legend div', {
+  ScrollTrigger.batch('.lines > li, .rows li, .later li, .legend div', {
     start: 'top 92%', once: true,
     onEnter: (els) => gsap.fromTo(els, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.07, ease: 'power3.out', clearProps: 'all' }),
   });
@@ -151,3 +185,14 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   gsap.from('.last-line', { y: 60, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.last-line', start: 'top 90%', once: true } });
 });
 document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+// ─── Glass label in the hero ─────────────────────────────────────────────────
+// Only Chromium can bend what sits behind an element, and it needs the lens in exact pixels.
+if ('userAgentData' in navigator) {
+  const pill = $('.hero-pill'), map = $('#lens feImage');
+  new ResizeObserver(() => {
+    map.setAttribute('width', String(pill.offsetWidth));
+    map.setAttribute('height', String(pill.offsetHeight));
+    pill.classList.add('lens');
+  }).observe(pill);
+}

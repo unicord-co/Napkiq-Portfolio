@@ -55,6 +55,7 @@ const faqs = [
 ];
 ---
 <Site
+  intro
   title="Restaurant Table Booking & Billing Software | Napkiq"
   description="See a Saturday night run from one screen: table booking, live floor and billing for restaurants and cafés in India. In development. Request early access."
 >
@@ -65,7 +66,17 @@ const faqs = [
         <h1 id="hero-title">Run your restaurant <br />from one screen.</h1>
         <p class="lead">Napkiq is the restaurant operating platform that shows you who’s booked, who’s seated and who’s ready to pay.</p>
       </div>
-      <p class="hero-pill">Table booking · Live floor · Billing</p>
+      <p class="hero-pill">Table booking <span>·</span> Live floor <span>·</span> Billing</p>
+      <!-- Bends the photo at the edges of the glass label above. -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 52%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22x%22%3E%3Cstop stop-color=%22%23f00%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22y%22 x2=%220%22 y2=%221%22%3E%3Cstop stop-color=%22%230f0%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22/%3E%3C/linearGradient%3E%3Cfilter id=%22b%22 x=%22-20%25%22 y=%22-50%25%22 width=%22140%25%22 height=%22200%25%22%3E%3CfeGaussianBlur stdDeviation=%225%22/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%22300%22 height=%2252%22 fill=%22url%28%23x%29%22/%3E%3Crect width=%22300%22 height=%2252%22 fill=%22url%28%23y%29%22 style=%22mix-blend-mode:screen%22/%3E%3Crect x=%2213%22 y=%2211%22 width=%22274%22 height=%2230%22 rx=%2215%22 fill=%22%23808000%22 filter=%22url%28%23b%29%22/%3E%3C/svg%3E" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" /><feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="soft" /><feDisplacementMap in="soft" in2="map" scale="50" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+    </div>
+  </section>
+
+  <section class="testers" aria-labelledby="testers-title">
+    <h2 id="testers-title">Now testing Napkiq</h2>
+    <div class="names">
+      <ul>{testers.map((name) => <li>{name}</li>)}</ul>
+      <ul aria-hidden="true">{testers.map((name) => <li>{name}</li>)}</ul>
     </div>
   </section>
 
@@ -81,13 +92,6 @@ const faqs = [
         <label for="hour">Drag the clock and watch Saturday night unfold</label>
         <input type="range" id="hour" min="0" max="300" step="5" value={START} disabled style={`--at:${START / 3}%`} />
       </div>
-    </div>
-  </section>
-
-  <section class="testers" aria-labelledby="testers-title">
-    <div class="wrap">
-      <h2 id="testers-title">Now testing Napkiq</h2>
-      <ul>{testers.map((name) => <li>{name}</li>)}</ul>
     </div>
   </section>
 
