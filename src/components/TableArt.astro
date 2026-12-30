@@ -1,0 +1,20 @@
+---
+// A table seen from above: a top, its chairs, and a dot for each seated guest.
+import type { Shape } from '../lib/floor';
+interface Props { shape: Shape; number?: number | string; guests?: number }
+const { shape, number, guests = 0 } = Astro.props;
+const w = shape === 'wide' ? 160 : 100;
+const c = w / 2;
+// [x, y, turned sideways]
+const seats: [number, number, boolean][] = {
+  round: [[c, 11, false], [c, 89, false]],
+  square: [[c, 11, false], [c, 89, false], [11, 50, true], [89, 50, true]],
+  wide: [[56, 11, false], [104, 89, false], [104, 11, false], [56, 89, false], [11, 50, true], [149, 50, true]],
+}[shape] as [number, number, boolean][];
+---
+<svg class="art" viewBox={`0 0 ${w} 100`} data-shape={shape} aria-hidden="true" focusable="false">
+  {seats.map(([x, y, side]) => <rect class="chair" x={x - (side ? 8 : 15)} y={y - (side ? 15 : 8)} width={side ? 16 : 30} height={side ? 30 : 16} rx="7" />)}
+  {shape === 'round' ? <circle class="top" cx={c} cy="50" r="28" /> : <rect class="top" x="22" y="22" width={w - 44} height="56" rx="12" />}
+  {seats.map(([x, y], i) => <circle class="guest" cx={x} cy={y} r="7.5" data-on={i < guests ? '' : undefined} />)}
+  {number !== undefined && <text x={c} y="61" text-anchor="middle">{number}</text>}
+</svg>

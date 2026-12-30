@@ -1,0 +1,18 @@
+---
+// The whole floor. With `interactive`, every table is a real button.
+import TableArt from './TableArt.astro';
+import { layout, type Look } from '../lib/floor';
+interface Props { looks: Record<number, Look>; interactive?: boolean; pressed?: number }
+const { looks, interactive = false, pressed } = Astro.props;
+const Tag = interactive ? 'button' : 'div';
+---
+<div class="plan">
+  {layout.map((t) => (
+    <Tag class="t" data-id={t.id} data-shape={t.shape} data-state={looks[t.id].state} style={`left:${t.x}%;top:${t.y}%`}
+      {...(interactive ? { type: 'button', 'aria-pressed': String(t.id === pressed) } : {})}>
+      {interactive && <span class="sr">Table {t.id}</span>}
+      <TableArt shape={t.shape} number={t.id} guests={looks[t.id].guests} />
+      <span class="t-label">{looks[t.id].label}</span>
+    </Tag>
+  ))}
+</div>

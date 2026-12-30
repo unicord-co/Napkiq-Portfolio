@@ -1,0 +1,242 @@
+---
+import Site from '../layouts/Site.astro';
+import Cta from '../components/Cta.astro';
+import Plan from '../components/Plan.astro';
+import TableArt from '../components/TableArt.astro';
+import { layout, at, clock, summary, START, tables, states, order, describe } from '../lib/floor';
+
+const first = tables.find((t) => t.state === 'conflict')!;
+
+// Restaurants using the test version. Only list places that have agreed to be named.
+const testers = ['Break O’ Clock', 'Frenzy', 'Salt N’ Pepper', 'StoneOven', 'Baithak'];
+
+// One table, one evening. The drawn stage beside the text acts out each step.
+const night = [
+  ['2:00', 'pm', 'Meera picks table 4.', 'She wants dinner for four at 8. She sees which tables are free and taps the one she likes. While she books, nobody else can take it.'],
+  ['2:01', 'pm', 'Your floor already knows.', 'Table 4 has her name on it. Nobody copied it out of a chat or wrote it in a register.'],
+  ['8:00', 'pm', 'She arrives. One tap.', 'Her name, party size and occasion are in front of you. Seat her, and the table changes for everyone on your team.'],
+  ['8:12', 'pm', 'The kitchen gets the order.', 'Each ticket says which table it’s for. The kitchen marks dishes ready one at a time.'],
+  ['9:30', 'pm', 'Another party is here for the same table.', 'Meera is still on dessert. Napkiq warns you before anyone is seated twice. Then your team decides: move them, ask them to wait, or give Meera more time.'],
+  ['9:40', 'pm', 'The bill is already added up.', 'Both rounds of food are on it, dessert included. Settle it, and Farhan’s party sits down.'],
+];
+
+const guest = [
+  ['Choose the occasion, the zone and the table', 'Birthday, anniversary, date, business or family. AC, non-AC or outdoor. If they’re not sure, Napkiq suggests a table that fits the party.'],
+  ['Pay through Razorpay', 'Guests pay when they book, so the table is really theirs. You set the booking fee for each outlet, and it can be zero.'],
+  ['Order food ahead', 'Dishes ordered ahead go to the kitchen when the guest checks in, not before.'],
+];
+
+const restaurant = [
+  ['See the whole floor', 'Every table on one live map, at every outlet you run: who is seated, who is due, what is free.'],
+  ['Check guests in with one tap', 'If they ordered ahead, the kitchen ticket goes at the same moment.'],
+  ['Know about a clash early', 'You get an alert when one party is still seated and the next is due. Move the new party, ask them to wait, or give the first more time. Your team always makes the call.'],
+  ['Decide what late means', 'Set how long each outlet waits and what happens after that. Late tables are marked for you.'],
+  ['Bill from any counter', 'Every billing screen shows the same open tables, so nobody queues for one computer.'],
+];
+
+const planned = [
+  ['Zomato and Swiggy sync', 'Delivery orders next to your table orders.'],
+  ['WhatsApp marketing', 'Offers and updates for your guests.'],
+  ['Inventory', 'What’s in stock at each outlet.'],
+  ['Recipe management', 'The same dish from every kitchen.'],
+];
+
+const faqs = [
+  ['Who is Napkiq for?', 'Small food businesses in India, especially those with more than one outlet: restaurants, cafés, cloud kitchens and QSRs. It’s for owners who have outgrown a notebook and WhatsApp but don’t need a big, expensive system.'],
+  ['Is Napkiq available yet?', 'Not yet. Napkiq is still being built. A few restaurants are using a test version in their outlets. Some of what you see on this page is still in progress and may change.'],
+  ['How does early access work?', 'Tell us about your business on the request form. That registers your interest. It doesn’t give you the product straight away, and you’re not committing to buy anything.'],
+];
+---
+<Site
+  title="Napkiq | The restaurant operating platform"
+  description="Napkiq brings table bookings, your floor and billing together for small, multi-outlet restaurants, cafés, cloud kitchens and QSRs in India. In development. Request early access."
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">The restaurant operating platform.</h1>
+      <p class="lead">Napkiq puts your table bookings, your floor and your billing on one screen, for every outlet you run.</p>
+      <div>
+        <Cta />
+        <p class="note">Still being built. Not on sale yet.</p>
+      </div>
+    </div>
+    <div class="hero-floor">
+      <div class="floor" aria-hidden="true"><Plan looks={Object.fromEntries(layout.map((t) => [t.id, at(t.id, START)]))} /></div>
+      <div class="hour">
+        <p aria-hidden="true"><b id="clock">{clock(START)}</b> pm <span id="count">{summary(START)}</span></p>
+        <label for="hour">Drag through a Saturday night</label>
+        <input type="range" id="hour" min="0" max="300" step="5" value={START} disabled style={`--at:${START / 3}%`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="testers" aria-labelledby="testers-title">
+    <div class="wrap">
+      <h2 id="testers-title">Being tested at</h2>
+      <ul>{testers.map((name) => <li>{name}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band problem" aria-labelledby="problem-title">
+    <div class="wrap split">
+      <h2 id="problem-title" class="side">You know this Saturday.</h2>
+      <ul>
+        <li>Bookings are spread over three WhatsApp chats.</li>
+        <li>Two families were promised the same table.</li>
+        <li>The 7:30 party still isn’t here, and you’re holding six seats for them.</li>
+        <li>Someone asks what’s free. You have to walk the room to find out.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="wrap how-head">
+      <h2 id="how-title">Now follow table 4 through the same night.</h2>
+      <p class="intro">Guests book in the app. Your team runs the floor in the console. Both always show the same thing. This is how the first version is meant to work, drawn with made-up guests and bills.</p>
+    </div>
+    <div class="night">
+      <ol class="steps">
+        {night.map(([time, ampm, title, text]) => (
+          <li class="step">
+            <p class="time"><b>{time}</b> {ampm}</p>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="stage-side" aria-hidden="true">
+        <div class="stage">
+          <div class="floor"><Plan looks={Object.fromEntries(layout.map((t) => [t.id, t.id === 4 ? { state: 'held', label: 'Held', guests: 0 } : at(t.id, 120)]))} /></div>
+          <div class="queue"><i></i><i></i><i></i><i></i><span>Farhan’s party</span></div>
+          <div class="card" data-tilt="-2">
+            <b class="card-title">Book a table</b>
+            <p data-in>Saturday, 8:00 pm</p><p data-in>4 guests</p><p data-in>Table 4, AC</p>
+            <span class="fake-btn" data-in>Book this table</span>
+          </div>
+          <div class="card" data-tilt="2">
+            <b class="card-title">Table 4</b>
+            <p data-in><strong>Meera</strong></p><p data-in>8:00 pm, 4 guests</p><p data-in>Anniversary</p>
+          </div>
+          <div class="card" data-tilt="-2">
+            <b class="card-title">Meera is here</b>
+            <p data-in>Party of 4</p><p data-in>Table 4, AC</p>
+            <span class="fake-btn dark" data-in>Seated</span>
+          </div>
+          <div class="card slip" data-tilt="2">
+            <b class="card-title">Kitchen, table 4</b>
+            <p data-in><span>1 Paneer tikka</span><em>Ready</em></p>
+            <p data-in><span>2 Veg biryani</span><em>Cooking</em></p>
+            <p data-in><span>4 Butter naan</span><em>Cooking</em></p>
+          </div>
+          <div class="card alert" data-tilt="-1">
+            <b class="card-title">Table 4 is still in use</b>
+            <p data-in>Move Farhan’s party</p><p data-in>Ask them to wait</p><p data-in>Give Meera more time</p>
+          </div>
+          <div class="card slip" data-tilt="2">
+            <b class="card-title">Bill, table 4</b>
+            <p data-in><span>Paneer tikka</span><span>280</span></p>
+            <p data-in><span>Veg biryani x 2</span><span>520</span></p>
+            <p data-in><span>Butter naan x 4</span><span>200</span></p>
+            <p data-in><span>Dessert and chai</span><span>340</span></p>
+            <p class="sum"><span>Total</span><strong>₹<span id="total">1,340</span></strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper" id="floor-map" aria-labelledby="map-title">
+    <div class="wrap">
+      <div class="how-head"><h2 id="map-title">It’s 9:30 pm. Your turn.</h2>
+      <p class="intro">Pick a table and decide what happens next. Table 4 needs you first. This is a demo with made-up bookings.</p></div>
+      <div class="demo">
+        <div class="floor" id="floor" role="group" aria-label="Floor map. Choose a table.">
+          <Plan interactive pressed={4} looks={Object.fromEntries(tables.map((t) => [t.id, { state: t.state, label: states[t.state].label, guests: t.guests }]))} />
+        </div>
+        <div class="panel" id="panel">
+          <p class="tag" id="panel-state" data-state={first.state}>{states[first.state].label}</p>
+          <h3 id="panel-title" tabindex="-1">Table {first.id}</h3>
+          <p class="note" id="panel-meta">Seats {first.seats}, {first.zone}</p>
+          <p id="panel-info">{describe(first)}</p>
+          <p id="panel-pre" hidden></p>
+          <div id="panel-actions"></div>
+          <p id="panel-status" role="status"></p>
+          <p class="sr" id="panel-announce" role="status"></p>
+          <button type="button" class="reset" id="reset" hidden>Reset the demo</button>
+        </div>
+      </div>
+      <h3 class="sr">What each table state means</h3>
+      <dl class="legend">
+        {order.map((s) => (
+          <div><dt class="tag" data-state={s}>{states[s].label}</dt><dd>{states[s].meaning}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="guests" aria-labelledby="guests-title">
+    <div class="wrap split">
+      <div class="side">
+        <h2 id="guests-title">For guests: sorted before they leave home.</h2>
+        <p class="intro">What guests will be able to do in the first version.</p>
+      </div>
+      <ul class="lines">
+        {guest.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+        <li>
+          <h3>Cancel without calling you</h3>
+          <p>The refund is automatic, and guests see the amount before they confirm. The earlier they cancel, the more they get back. Within one hour of the booking, there’s no refund.</p>
+          <div class="refund">
+            <p class="refund-now" aria-hidden="true"><span id="when">Well before</span><b id="back">The most back</b></p>
+            <div class="bar" aria-hidden="true"><i id="share"></i></div>
+            <label for="cancel">Drag to cancel later</label>
+            <input type="range" id="cancel" min="0" max="100" step="5" value="0" disabled style="--at:0%" />
+            <p class="note">Shows the idea, not exact amounts.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="restaurants" aria-labelledby="rest-title">
+    <div class="wrap split">
+      <div class="side">
+        <h2 id="rest-title">For restaurants: fewer surprises at the door.</h2>
+        <p class="intro">What your team will be able to do in the first version.</p>
+      </div>
+      <ul class="rows">
+        {restaurant.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band later" id="later" aria-labelledby="later-title">
+    <div class="wrap">
+      <h2 id="later-title">Coming later</h2>
+      <p class="intro">These are plans. They won’t be in the first version, and they may change.</p>
+      <ul>
+        {planned.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <h2 id="faq-title" class="side">Questions owners ask</h2>
+      <div>
+        {faqs.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper closing" aria-labelledby="close-title">
+    <div class="wrap">
+      <div>
+        <h2 id="close-title">Tell us about your restaurant.</h2>
+        <p class="intro">Napkiq is still being built. Ask for early access and we’ll know you’re interested.</p>
+        <Cta />
+      </div>
+      <div class="yours t" data-state="occupied" aria-hidden="true"><TableArt shape="wide" number="Yours" guests={6} /></div>
+    </div>
+  </section>
+  <script>import '../scripts/home';</script>
+</Site>

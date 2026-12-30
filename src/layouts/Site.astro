@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/anek-latin/wdth.css';
+import '../styles/site.css';
+import Cta from '../components/Cta.astro';
+interface Props { title: string; description: string; showCta?: boolean }
+const { title, description, showCta = true } = Astro.props;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/images/logo-circle.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="logo" href="/" aria-label="Napkiq home"><img src="/images/logo.png" alt="" width="1024" height="1024" /></a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="/#how">How it works</a></li>
+            <li><a href="/#floor-map">Floor map</a></li>
+            <li><a href="/#guests">Guests</a></li>
+            <li><a href="/#restaurants">Restaurants</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        {showCta && <Cta />}
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1"><slot /></main>
+
+    <footer>
+      <div class="wrap footer-row">
+        <img src="/images/logo-circle.png" alt="Napkiq" width="88" height="88" />
+        <p>Napkiq, Powered by UniCord</p>
+      </div>
+    </footer>
+  </body>
+</html>

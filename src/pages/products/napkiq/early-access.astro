@@ -1,0 +1,168 @@
+---
+import Site from '../../../layouts/Site.astro';
+
+// Where requests are sent. Set PUBLIC_EARLY_ACCESS_URL in .env (see .env.example).
+const endpoint = import.meta.env.PUBLIC_EARLY_ACCESS_URL ?? '';
+if (!endpoint) console.warn('\n[early access] PUBLIC_EARLY_ACCESS_URL is not set. The form will not send anything.\n');
+
+const kinds = ['Restaurant', 'Café', 'Cloud kitchen', 'QSR', 'Something else'];
+const outlets = ['1', '2 to 5', '6 to 10', 'More than 10'];
+---
+<Site
+  title="Request early access | Napkiq"
+  description="Napkiq is in development. Tell us about your restaurant, café, cloud kitchen or QSR and register your interest in early access."
+  showCta={false}
+>
+  <section class="request" aria-labelledby="request-title">
+    <div class="wrap request-grid">
+      <div>
+        <h1 id="request-title">Request early access</h1>
+        <p class="lead">Tell us a little about your business, so we know who we’re building for.</p>
+        <ul class="notes">
+          <li>Napkiq is still in development. It has not launched yet.</li>
+          <li>A request registers your interest. It doesn’t give you the product straight away.</li>
+          <li>You’re not committing to buy anything.</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <form id="request" action={endpoint || undefined} method="post" data-endpoint={endpoint}>
+          <p class="small">Fill in every field unless it’s marked optional.</p>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="100" required data-error="Enter your name." />
+          </div>
+          <div class="field">
+            <label for="business">Business name</label>
+            <input id="business" name="business" autocomplete="organization" maxlength="150" required data-error="Enter your business name." />
+          </div>
+          <div class="pair">
+            <div class="field">
+              <label for="phone">Mobile number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required pattern="[ ]*([+]?91[ \-]*|0)?[6-9]([ \-]*[0-9]){9}[ ]*" data-error="Enter a 10-digit Indian mobile number." />
+            </div>
+            <div class="field">
+              <label for="email">Email <span>(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="200" data-error="Enter an email like name@example.com, or leave this blank." />
+            </div>
+          </div>
+          <div class="pair">
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" name="city" autocomplete="address-level2" maxlength="100" required data-error="Enter your city." />
+            </div>
+            <div class="field">
+              <label for="kind">Type of business</label>
+              <select id="kind" name="kind" required data-error="Choose a type of business.">
+                <option value="">Choose one</option>
+                {kinds.map((k) => <option>{k}</option>)}
+              </select>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>How many outlets do you run?</legend>
+            <div class="choices">
+              {outlets.map((o, i) => (
+                <label><input type="radio" name="outlets" id={`outlets-${i}`} value={o} required data-error="Choose how many outlets you run." /><span>{o}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="problem">What’s hardest on a busy night? <span>(optional)</span></label>
+            <textarea id="problem" name="problem" rows="3" maxlength="1000"></textarea>
+          </div>
+          <!-- Hidden from people. Bots tend to fill it in. -->
+          <div hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+          <button class="cta big" type="submit">Request early access</button>
+          <p class="small" id="form-wait" role="status"></p>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <p class="small">We’ll use these details only to contact you about Napkiq.</p>
+        </form>
+
+        <div id="done" hidden>
+          <h2 id="done-title" tabindex="-1">Thanks, we’ve got your request.</h2>
+          <p>Napkiq is still being built, so there’s nothing to set up yet.</p>
+          <p><a href="/#floor-map">Try the floor map demo</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#request')!;
+    const formError = document.getElementById('form-error')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+    const fields = [...form.querySelectorAll<Field>('[data-error]')];
+    // The server sleeps when idle and can take a minute to wake, so wake it as the page opens.
+    if (form.dataset.endpoint) fetch(new URL('/api/health', form.dataset.endpoint), { mode: 'no-cors' }).catch(() => {});
+    form.noValidate = true; // our own messages replace the browser's
+
+    // Shows or clears the message for one field. Returns true when it is valid.
+    function check(field: Field) {
+      const box = field.closest('.field')!;
+      const id = `${field.name}-error`;
+      const ok = field.validity.valid && (!field.required || field.value.trim() !== '');
+      let msg = document.getElementById(id);
+      if (ok) msg?.remove();
+      else if (!msg) {
+        msg = document.createElement('p');
+        msg.id = id;
+        msg.className = 'field-error';
+        msg.textContent = field.dataset.error!;
+        box.append(msg);
+      }
+      for (const f of box.querySelectorAll<Field>('[data-error]')) {
+        f.toggleAttribute('aria-invalid', !ok);
+        if (!ok) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', id); }
+        else f.removeAttribute('aria-describedby');
+      }
+      return ok;
+    }
+
+    // Once a field has an error, clear it as soon as it's fixed.
+    form.addEventListener('input', (e) => {
+      const f = e.target as Field;
+      if (f.hasAttribute('aria-invalid')) check(f);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      formError.textContent = '';
+      const bad = fields.filter((f) => !check(f));
+      if (bad.length) return bad[0].focus();
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        formError.textContent = 'This form isn’t connected yet, so your request was not sent.';
+        return;
+      }
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = 'Sending…';
+      const wait = document.getElementById('form-wait')!;
+      const slow = setTimeout(() => { wait.textContent = 'Still sending. This can take up to a minute, so please keep this page open.'; }, 4000);
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          signal: AbortSignal.timeout(90000),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        document.getElementById('done')!.hidden = false;
+        document.getElementById('done-title')!.focus();
+      } catch {
+        formError.textContent = 'We couldn’t confirm that your request was sent. Check your connection and try again. Your answers are still here.';
+      } finally {
+        clearTimeout(slow);
+        wait.textContent = '';
+        button.removeAttribute('aria-disabled');
+        button.textContent = 'Request early access';
+      }
+    });
+  </script>
+</Site>
