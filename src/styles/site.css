@@ -11,14 +11,14 @@
   --red-text: #b02c23;
   --edge: clamp(20px, 4vw, 120px);
   --nav: 64px;   /* height of the header tab */
-  --rim: 8px;    /* warm edge around the hero */
+  --rim: 8px;    /* white edge around the hero */
   --join: 22px;  /* curve where the tab meets that line */
   --frame: 6px;  /* white line around the hero */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 /* Type and spacing grow with the screen, so wide monitors are used in full. */
-html { font-size: clamp(100%, .5rem + .55vw, 150%); scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+html { font-size: clamp(100%, .5rem + .55vw, 150%); scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.1875rem/1.5 'Anek Latin Variable', system-ui, sans-serif; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -47,9 +47,11 @@ h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 650; font-stretch: 92%; 
 .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 6px 28px 4px; border: 0; border-radius: 6px; background: var(--red); color: var(--white); font-size: 1.1875rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .cta:hover { background: #a92d24; }
 
-/* Header: a white tab that hangs from the hero's frame and stays at the top as you scroll. */
-.site-header { position: sticky; top: 0; z-index: 10; width: fit-content; min-width: min(100% - 56px, 68vw); max-width: calc(100% - 56px); height: var(--nav); margin: var(--rim) auto 0; padding-inline: 16px; background: var(--white); border-radius: 0 0 24px 24px; filter: drop-shadow(0 6px 14px rgb(20 40 70 / .09)); }
+/* Header: a white tab that hangs from the hero's frame and scrolls away with the page. */
+.site-header { position: relative; z-index: 10; width: fit-content; min-width: min(100% - 56px, 68vw); max-width: calc(100% - 56px); height: var(--nav); margin: var(--rim) auto 0; padding-inline: 16px; background: var(--white); border-radius: 0 0 24px 24px; filter: drop-shadow(0 6px 14px rgb(20 40 70 / .09)); }
 .site-header:has(+ main > .request) { margin-top: 0; }
+/* Over the hero the shadow would only show as a grey smudge on the white edge. */
+.site-header:has(+ main > .hero) { filter: none; }
 /* The curved joins on each side of the tab. */
 .site-header::before, .site-header::after { content: ''; position: absolute; top: 0; width: var(--join); height: calc(var(--join) + var(--frame)); pointer-events: none; }
 .site-header::before { right: calc(100% - 1px); background: radial-gradient(circle at 0 100%, transparent calc(var(--join) - .5px), var(--white) var(--join)); }
@@ -87,8 +89,8 @@ h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 650; font-stretch: 92%; 
 .top { fill: var(--f); stroke: var(--s); }
 .art text { fill: var(--c); }
 
-/* Hero: one framed scene, with the words and the first form field on the dark wall. */
-.hero { margin-top: calc(-1 * (var(--nav) + var(--rim))); padding: var(--rim); background: #ecd3b4; }
+/* Hero: one framed scene, with the words on the dark wall. */
+.hero { margin-top: calc(-1 * (var(--nav) + var(--rim))); padding: var(--rim); background: var(--white); }
 .hero-frame { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; min-height: max(640px, calc(100svh - 2 * var(--rim))); padding: calc(var(--nav) + clamp(32px, 6.5svh, 84px)) 20px 24px; border: var(--frame) solid var(--white); border-radius: 30px; overflow: hidden; background: #171310; color: var(--white); text-align: center; }
 .hero-scene { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 /* Darkens the wall behind the words so white text stays readable. */
@@ -96,13 +98,6 @@ h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 650; font-stretch: 92%; 
 .hero-copy { display: grid; justify-items: center; }
 .hero h1 { font-size: clamp(2.5rem, min(5.2vw, 9.4svh), 7rem); line-height: 1.02; font-weight: 550; font-stretch: 100%; letter-spacing: -.035em; }
 .hero .lead { margin-top: 14px; max-width: 46ch; font-size: clamp(1.125rem, 1.45vw, 1.5rem); text-wrap: balance; }
-.start { width: min(100%, 34rem); margin-top: clamp(18px, 3svh, 32px); padding: 8px; border-radius: 26px; background: var(--white); color: var(--ink); box-shadow: 0 12px 34px rgb(0 0 0 / .35); }
-.start-row { display: flex; gap: 8px; }
-.start input { flex: 1; min-width: 0; min-height: 52px; padding: 5px 20px 2px; border: 1.5px solid #8b867e; border-radius: 20px; background: #f4f3f1; color: var(--ink); }
-.start input::placeholder { color: #66625c; opacity: 1; }
-.start button { min-height: 52px; padding: 4px 22px 2px; border: 0; border-radius: 20px; background: var(--red); color: var(--white); font-weight: 600; white-space: nowrap; cursor: pointer; }
-.start button:hover { background: #a92d24; }
-.start p { padding: 9px 12px 4px; font-size: 1rem; line-height: 1.35; }
 .hero-pill { margin-top: auto; padding: 9px 20px 6px; border: 1px solid rgb(255 255 255 / .35); border-radius: 99px; background: rgb(18 14 11 / .82); font-size: 1.0625rem; line-height: 1.3; }
 
 /* The same Saturday, on the drawn floor */
@@ -141,7 +136,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 4px sol
 .how-head { display: grid; gap: 20px; }
 .how-head .intro { margin-top: 0; }
 .night { margin-top: clamp(32px, 5vw, 88px); display: flex; flex-direction: column-reverse; }
-.stage-side { position: sticky; top: var(--nav); z-index: 2; }
+.stage-side { position: sticky; top: 0; z-index: 2; }
 .stage { position: relative; height: clamp(270px, 44svh, 440px); overflow: hidden; background: var(--paper); border-block: 1px solid var(--line); }
 .stage .floor { position: absolute; inset: 0; }
 .stage .plan { --u: min(21cqw, 26cqh); }
@@ -185,7 +180,7 @@ button.t[aria-pressed=true] .t-label { background: var(--ink); color: var(--whit
 .tag[data-state=blocked] { background: #d5d2cb; border-color: #8b867e; color: #45423e; }
 .tag[data-state=late] { background: #ffe2a0; border-color: #9a6400; color: #6b4500; }
 
-.panel { display: grid; align-content: start; gap: 10px; padding: clamp(22px, 2vw, 40px); border-radius: 8px; background: var(--white); scroll-margin: 5.6rem 0 16px; }
+.panel { display: grid; align-content: start; gap: 10px; padding: clamp(22px, 2vw, 40px); border-radius: 8px; background: var(--white); scroll-margin: 16px 0; }
 .panel h3 { font-size: clamp(2.6rem, 3.6vw, 4.4rem); font-stretch: 80%; font-weight: 700; line-height: .95; margin-top: 4px; }
 .panel h3:focus { outline: none; }
 .panel [hidden] { display: none; }
@@ -334,13 +329,13 @@ textarea { resize: vertical; }
   .testers ul { justify-content: space-between; }
 
   .split { grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 160px); align-items: start; }
-  .side { position: sticky; top: 8rem; }
+  .side { position: sticky; top: 3rem; }
   .how-head { grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 160px); align-items: end; }
 
   .night { display: grid; grid-template-columns: 42fr 58fr; align-items: start; }
   .steps { padding: 0 3vw 0 var(--edge); }
   .step { min-height: 82svh; }
-  .stage { height: calc(100svh - var(--nav)); border-right: 0; }
+  .stage { height: 100svh; border-right: 0; }
   .card { right: 7%; width: min(44%, 24rem); }
 
   .demo { grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 560px); }
@@ -365,16 +360,10 @@ textarea { resize: vertical; }
   .step { min-height: 0; padding-block: 28px; }
 }
 @media (max-width: 380px) { .logo { width: 112px; } }
-/* On phones the text scrolls behind the stage, so cover the gap beside the header tab. */
-@media (max-width: 899px) {
-  .night { margin-top: calc(var(--nav) + 8px); }
-  .stage-side::before { content: ''; position: absolute; inset: auto 0 100%; height: var(--nav); background: var(--white); }
-}
 @media (max-width: 480px) {
   .site-header { padding-inline: 12px 8px; }
   .nav-cta { padding-inline: 13px; }
   .nav-cta svg { display: none; }
-  .start-row { flex-direction: column; }
 }
 /* The links need room beside the logo and the button. */
 @media (min-width: 1080px) {
@@ -397,12 +386,7 @@ textarea { resize: vertical; }
   .hero-frame { border-radius: 18px; }
 }
 
-/* Tall screens: lower the photo so the lamp and table sit below the form. The wall colour fills the gap. */
-@media (max-width: 899px) and (orientation: portrait) {
-  .hero-scene { inset: 14% 0 auto; mask-image: linear-gradient(transparent, #000 22%); }
-}
-
-/* Short laptop screens: let the hero run past the fold so the form never covers the lamp. */
+/* Short laptop screens: let the hero run past the fold so the words stay clear of the lamp. */
 @media (min-width: 900px) {
   .hero-frame { min-height: max(800px, 56vw, calc(100svh - 2 * var(--rim))); }
 }
