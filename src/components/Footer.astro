@@ -1,0 +1,41 @@
+---
+import TableArt from './TableArt.astro';
+import { layout } from '../lib/floor';
+// `closing` adds the end-of-night floor. The early access page leaves it out.
+interface Props { closing?: boolean }
+const { closing = true } = Astro.props;
+
+const groups = [
+  ['Napkiq', [['How it works', '/#how'], ['Run the floor yourself', '/#floor-map'], ['For guests', '/#guests'], ['For restaurants', '/#restaurants']]],
+  ['Before you go', [['What’s coming later', '/#later'], ['Owners’ questions', '/#faq'], ['Request early access', '/products/napkiq/early-access']]],
+] as [string, [string, string][]][];
+---
+<footer>
+  {closing && (
+    <div class="last-orders">
+      <p class="wrap last-line">11 pm. Last table’s gone. Same again tomorrow?</p>
+      <div class="empty-floor" aria-hidden="true">
+        {[...layout].sort((a, b) => a.id - b.id).map((t) => <div class="t" data-shape={t.shape} data-state="blocked"><TableArt shape={t.shape} number={t.id} /></div>)}
+      </div>
+    </div>
+  )}
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <img src="/images/logo-circle.png" alt="Napkiq" width="1024" height="1024" />
+      <p>Table booking, floor and billing for restaurants in India. Still being built, not on sale yet.</p>
+    </div>
+    <nav aria-label="Footer">
+      {groups.map(([title, links]) => (
+        <div>
+          <h2>{title}</h2>
+          <ul>{links.map(([text, href]) => <li><a href={href}>{text}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+  </div>
+  <div class="wrap footer-end">
+    <p class="powered">Napkiq, Powered by UniCord</p>
+    <p>© 2026 Napkiq &amp; UniCord. All rights reserved.</p>
+    <a href="#main">Back to top</a>
+  </div>
+</footer>

@@ -6,13 +6,13 @@ export type Shape = 'round' | 'square' | 'wide';
 export interface Look { state: State; label: string; guests: number }
 
 export const states: Record<State, { label: string; meaning: string }> = {
-  available: { label: 'Available', meaning: 'Free, and open to book.' },
-  held: { label: 'Held', meaning: 'A guest is booking it now, so nobody else can take it.' },
-  reserved: { label: 'Reserved', meaning: 'Booked for later.' },
-  occupied: { label: 'Occupied', meaning: 'Guests are seated.' },
-  conflict: { label: 'Conflict', meaning: 'One party is still seated and the next is due.' },
-  blocked: { label: 'Blocked', meaning: 'Taken off the floor by your staff.' },
-  late: { label: 'Late', meaning: 'The booking time has passed and nobody has come.' },
+  available: { label: 'Available', meaning: 'Free. Anyone can book it.' },
+  held: { label: 'Held', meaning: 'Someone’s booking it right now, so nobody else can.' },
+  reserved: { label: 'Reserved', meaning: 'Booked, and the guests are on their way.' },
+  occupied: { label: 'Occupied', meaning: 'Guests are at the table.' },
+  conflict: { label: 'Conflict', meaning: 'One party’s still seated, and the next is due.' },
+  blocked: { label: 'Blocked', meaning: 'Your staff have closed it for now.' },
+  late: { label: 'Late', meaning: 'The booking time has passed, and nobody’s here.' },
 };
 export const order = Object.keys(states) as State[];
 
@@ -69,15 +69,15 @@ export interface Table {
   preorder?: string; // food ordered ahead
 }
 export const tables: Table[] = [
-  { id: 1, seats: 2, zone: 'AC', state: 'occupied', guests: 2, info: 'Party of 2, seated at 8:50 pm.' },
-  { id: 2, seats: 2, zone: 'AC', state: 'held', guests: 0, info: 'A guest is booking this table right now.' },
+  { id: 1, seats: 2, zone: 'AC', state: 'occupied', guests: 2, info: 'A party of 2, here since 8:50 pm.' },
+  { id: 2, seats: 2, zone: 'AC', state: 'held', guests: 0, info: 'Someone’s booking this table right now. Nobody else can take it.' },
   { id: 3, seats: 4, zone: 'AC', state: 'available', guests: 0, info: '' },
-  { id: 6, seats: 4, zone: 'Non-AC', state: 'late', guests: 0, info: 'Anita, party of 4, was due at 9:10 pm. Not here yet.' },
-  { id: 4, seats: 4, zone: 'AC', state: 'conflict', guests: 4, info: 'Meera’s party is still at dessert. Farhan’s party of 4 is booked here for 9:30 pm.' },
-  { id: 5, seats: 6, zone: 'AC', state: 'reserved', guests: 0, info: 'Joseph, birthday for 6, due at 9:45 pm.', preorder: '2 paneer tikka, 1 dal makhani, 6 butter naan' },
+  { id: 6, seats: 4, zone: 'Non-AC', state: 'late', guests: 0, info: 'Anita’s party of 4 was due at 9:10 pm. They’re still not here.' },
+  { id: 4, seats: 4, zone: 'AC', state: 'conflict', guests: 4, info: 'Meera’s party is still on dessert. Farhan’s party of 4 has this table for 9:30 pm, and it’s 9:30.' },
+  { id: 5, seats: 6, zone: 'AC', state: 'reserved', guests: 0, info: 'It’s a birthday. Joseph’s party of 6 is due at 9:45 pm.', preorder: '2 paneer tikka, 1 dal makhani, 6 butter naan' },
   { id: 7, seats: 4, zone: 'Non-AC', state: 'available', guests: 0, info: '' },
-  { id: 8, seats: 6, zone: 'Non-AC', state: 'occupied', guests: 6, info: 'Rohan, family of 6, seated at 8:40 pm.' },
-  { id: 9, seats: 2, zone: 'Outdoor', state: 'reserved', guests: 0, info: 'Party of 2, due at 10:00 pm.' },
-  { id: 10, seats: 2, zone: 'Outdoor', state: 'blocked', guests: 0, info: 'Closed by staff for cleaning.' },
+  { id: 8, seats: 6, zone: 'Non-AC', state: 'occupied', guests: 6, info: 'Rohan’s family of 6, here since 8:40 pm.' },
+  { id: 9, seats: 2, zone: 'Outdoor', state: 'reserved', guests: 0, info: 'A party of 2, due at 10:00 pm.' },
+  { id: 10, seats: 2, zone: 'Outdoor', state: 'blocked', guests: 0, info: 'Your staff closed it for cleaning.' },
 ];
-export const describe = (t: Table) => t.info || 'Ready for the next guests.';
+export const describe = (t: Table) => t.info || 'Clean, free and ready for the next guests.';

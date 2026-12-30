@@ -12,28 +12,28 @@ const set = (t: Table, state: State, info = '', guests = 0, preorder?: string) =
 
 const checkIn: Action = ['Check in guests', (t) => {
   const food = t.preorder;
-  set(t, 'occupied', 'Guests just seated.', t.seats);
-  return food ? `Checked in. Kitchen ticket sent: ${food}.` : 'Checked in. The table is now occupied.';
+  set(t, 'occupied', 'They’ve just sat down.', t.seats);
+  return food ? `They’re in, and the kitchen has their order: ${food}.` : 'They’re in. The table now shows as occupied.';
 }];
 
 const actions: Record<State, Action[]> = {
-  available: [['Block this table', (t) => { set(t, 'blocked', 'Closed by staff.'); return 'Blocked. Guests can’t book it for now.'; }]],
-  held: [['See the guest finish booking', (t) => { set(t, 'reserved', 'Party of 2, due at 10:15 pm.'); return 'Booked. The table is now reserved.'; }]],
+  available: [['Block this table', (t) => { set(t, 'blocked', 'Your staff closed it.'); return 'Blocked. Guests can’t book it until you open it again.'; }]],
+  held: [['Watch the guest finish booking', (t) => { set(t, 'reserved', 'A party of 2, due at 10:15 pm.'); return 'Booked. You didn’t have to pick up the phone.'; }]],
   reserved: [checkIn],
-  occupied: [['Settle the bill', (t) => { set(t, 'available'); return 'Bill settled. The table is free again.'; }]],
+  occupied: [['Settle the bill', (t) => { set(t, 'available'); return 'Paid. The table’s free for the next guests.'; }]],
   conflict: [
     ['Move Farhan’s party', (t) => {
       const free = tables.find((o) => o.state === 'available' && o.seats >= 4);
-      if (!free) return 'No free table is big enough. Try another option.';
-      set(free, 'reserved', `Farhan, party of 4, moved from table ${t.id}. Due now.`);
-      set(t, 'occupied', 'Meera’s party is still seated. Nobody is waiting.', 4);
-      return `Farhan’s party moved to table ${free.id}.`;
+      if (!free) return 'There’s no free table big enough. What else could you do?';
+      set(free, 'reserved', `Farhan’s party of 4, moved from table ${t.id}. They’re at the door.`);
+      set(t, 'occupied', 'Meera’s party is finishing dessert. Nobody’s waiting.', 4);
+      return `Sorted. Farhan’s party has table ${free.id}, and Meera can finish dessert.`;
     }],
-    ['Ask Farhan to wait', (t) => { set(t, 'occupied', 'Meera’s party is still seated. Farhan’s party is waiting.', 4); return 'Noted. Farhan’s party will wait.'; }],
-    ['Give Meera more time', (t) => { set(t, 'occupied', 'Meera’s party has more time.', 4); return 'Meera’s table has more time.'; }],
+    ['Ask Farhan’s party to wait', (t) => { set(t, 'occupied', 'Meera’s party is finishing dessert. Farhan’s party is waiting.', 4); return 'Farhan’s party will wait for table 4.'; }],
+    ['Give Meera more time', (t) => { set(t, 'occupied', 'Meera’s party has more time. No rush.', 4); return 'Done. Meera’s party can stay longer.'; }],
   ],
-  blocked: [['Unblock this table', (t) => { set(t, 'available'); return 'Unblocked. Guests can book it again.'; }]],
-  late: [checkIn, ['Mark as no-show', (t) => { set(t, 'available'); return 'Marked as a no-show. The table is free again.'; }]],
+  blocked: [['Open this table again', (t) => { set(t, 'available'); return 'It’s open. Guests can book it again.'; }]],
+  late: [checkIn, ['Mark as no-show', (t) => { set(t, 'available'); return 'Marked as a no-show. You’ve got the table back.'; }]],
 };
 
 function render(status = '') {
@@ -74,5 +74,5 @@ floor.addEventListener('click', (e) => {
   el('panel').scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
 });
 el('reset').hidden = false;
-el('reset').onclick = () => { tables = structuredClone(seed); current = 4; render('Demo reset.'); };
+el('reset').onclick = () => { tables = structuredClone(seed); current = 4; render('It’s 9:30 pm again. Table 4 needs you.'); };
 render();

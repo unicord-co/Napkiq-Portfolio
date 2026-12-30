@@ -2,6 +2,7 @@
 import '@fontsource-variable/anek-latin/wdth.css';
 import '../styles/site.css';
 import Cta from '../components/Cta.astro';
+import Footer from '../components/Footer.astro';
 interface Props { title: string; description: string; showCta?: boolean }
 const { title, description, showCta = true } = Astro.props;
 ---
@@ -27,7 +28,7 @@ const { title, description, showCta = true } = Astro.props;
         <nav aria-label="Main">
           <ul>
             <li><a href="/#how">How it works</a></li>
-            <li><a href="/#floor-map">Floor map</a></li>
+            <li><a href="/#floor-map">Try it</a></li>
             <li><a href="/#guests">Guests</a></li>
             <li><a href="/#restaurants">Restaurants</a></li>
             <li><a href="/#faq">FAQ</a></li>
@@ -39,11 +40,6 @@ const { title, description, showCta = true } = Astro.props;
 
     <main id="main" tabindex="-1"><slot /></main>
 
-    <footer>
-      <div class="wrap footer-row">
-        <img src="/images/logo-circle.png" alt="Napkiq" width="88" height="88" />
-        <p>Napkiq, Powered by UniCord</p>
-      </div>
-    </footer>
+    <Footer closing={showCta} />
   </body>
 </html>

@@ -203,10 +203,29 @@ details p { padding-bottom: 26px; max-width: 60ch; color: var(--soft); }
 .yours { position: static; width: min(100%, 34rem); margin-inline: auto; }
 .yours text { font-size: 24px; }
 
-/* Footer */
-footer { border-top: 1px solid var(--line); }
-.footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 36px; }
-.footer-row img { border-radius: 50%; width: 88px; }
+/* Footer: the end of the night. Same ink as the round logo, so the logo sits in it cleanly. */
+footer { background: var(--ink); color: var(--paper); overflow: hidden; }
+footer :focus-visible { outline-color: var(--paper); }
+.last-orders { padding-top: clamp(64px, 8vw, 150px); }
+.last-line { font-size: clamp(2.8rem, 7.4vw, 11rem); line-height: .9; font-weight: 700; font-stretch: 80%; letter-spacing: -.03em; text-wrap: balance; }
+.empty-floor { display: flex; justify-content: center; gap: clamp(8px, 1.6vw, 40px); margin-top: clamp(48px, 6vw, 110px); padding-inline: 1vw; }
+.empty-floor .t { position: static; flex: 1 0 clamp(64px, 6.6vw, 190px); width: auto; --f: transparent; --s: #6d6963; --c: #a19c94; }
+.empty-floor .t[data-shape=wide] { flex: 1.6 0 clamp(102px, 10.6vw, 304px); }
+.empty-floor .chair { fill: #383734; }
+.empty-floor .guest { fill: var(--paper); }
+.footer-main { display: grid; gap: 44px; padding-block: clamp(56px, 6vw, 110px); }
+.footer-brand { display: flex; align-items: center; gap: 20px; }
+/* Trims the empty edge around the wordmark. The file itself is unchanged. */
+.footer-brand img { flex: none; width: clamp(110px, 10vw, 200px); aspect-ratio: 1.9; object-fit: cover; margin-left: clamp(-20px, -1vw, -11px); }
+.footer-brand p { max-width: 26ch; color: #c4c0b8; }
+footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+footer nav h2 { font-size: 1rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; line-height: 1.4; color: #aba69e; margin-bottom: 6px; }
+footer nav a, .footer-end a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; text-underline-offset: 6px; }
+footer nav a { font-size: 1.25rem; line-height: 1.15; font-weight: 550; font-stretch: 90%; }
+footer nav a:hover, .footer-end a:hover { text-decoration: underline; }
+.footer-end { display: grid; gap: 4px 32px; align-items: center; padding-block: 20px 28px; color: #c4c0b8; font-size: 1rem; }
+.footer-end::before { content: ''; grid-column: 1 / -1; height: 1px; margin-bottom: 14px; background: #4a4844; }
+.footer-end .powered { color: var(--paper); font-weight: 600; }
 
 /* Early access form */
 .request { padding-block: clamp(40px, 6vw, 88px) clamp(72px, 9vw, 128px); }
@@ -280,6 +299,8 @@ textarea { resize: vertical; }
   #floor { height: clamp(520px, 74svh, 1100px); max-height: none; }
   .later ul { grid-template-columns: repeat(4, 1fr); }
   .closing .wrap { grid-template-columns: 1fr 1fr; }
+  .footer-main { grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 160px); align-items: start; }
+  .footer-end { grid-template-columns: 1fr auto auto; }
   .yours { width: 100%; }
   .request-grid { grid-template-columns: 5fr 6fr; gap: clamp(40px, 7vw, 180px); align-items: start; }
 }

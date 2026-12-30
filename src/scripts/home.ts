@@ -111,8 +111,8 @@ const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = docum
   const show = () => {
     const v = Number(range.value);
     const share = v >= 90 ? 0 : 1 - (v / 90) * 0.75;
-    const text = v >= 90 ? 'No refund' : v >= 30 ? 'Less back' : 'The most back';
-    const when = v >= 90 ? 'Within one hour' : v >= 30 ? 'Closer to the time' : 'Well before';
+    const text = v >= 90 ? 'No refund' : v >= 30 ? 'Smaller refund' : 'Biggest refund';
+    const when = v >= 90 ? 'The last hour' : v >= 30 ? 'Cutting it close' : 'Plenty of notice';
     $('#back').textContent = text;
     $('#when').textContent = when;
     range.setAttribute('aria-valuetext', `${when}: ${text.toLowerCase()}`);
@@ -140,5 +140,13 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   gsap.set($$('.guest', yours), { opacity: 0, scale: 0, transformOrigin: '50% 50%' });
   gsap.from(yours, { rotation: -14, scale: 0.85, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'top 20%', scrub: 0.6 } });
   ScrollTrigger.create({ trigger: yours, start: 'top 70%', onEnter: () => seat(yours, 6), onLeaveBack: () => seat(yours, 0) });
+
+  // End of the night: the last guests leave as the footer scrolls into view.
+  const empty = $('.empty-floor');
+  const last = $$('.guest', empty);
+  gsap.set(last, { opacity: 1, transformOrigin: '50% 50%' });
+  gsap.timeline({ scrollTrigger: { trigger: empty, start: 'top 95%', end: 'bottom 65%', scrub: 0.5 } })
+    .to(last, { opacity: 0, y: 60, duration: 0.4, stagger: { each: 0.06, from: 'random' }, ease: 'power1.in' });
+  gsap.from('.last-line', { y: 60, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.last-line', start: 'top 90%', once: true } });
 });
 document.fonts.ready.then(() => ScrollTrigger.refresh());
