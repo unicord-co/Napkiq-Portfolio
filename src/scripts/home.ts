@@ -10,36 +10,34 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s)!;
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
 
-// ─── Opening: photo, navbar, then the words ──────────────────────────────────
+// ─── Opening: the frame opens, then the navbar and the words ─────────────────
 if (document.documentElement.classList.contains('opening')) {
+  const frame = $('.hero-frame');
   const scene = $<HTMLImageElement>('.hero-scene');
   const words = SplitText.create('.hero h1', { type: 'words' });
+  const bar = $$('.logo, .site-header li, .nav-cta');
+  const moving = [frame, scene, '.site-header', ...bar, ...words.words, '.hero .lead', '.hero-pill'];
+  const round = getComputedStyle(frame).borderTopLeftRadius;
+  const small = innerWidth < 900 ? '52% 24% 14%' : '46% 35% 14%'; // a small window around the lamp
   document.documentElement.classList.remove('opening'); // from() hides each part again before the next paint
+  gsap.set([scene, '.site-header', words.words, '.hero .lead', '.hero-pill'], { willChange: 'transform, opacity' });
 
-  // Long, soft easing and only transform and opacity, so every frame is cheap to draw.
-  const parts = [scene, '.site-header', words.words, '.hero .lead', '.hero-pill'];
-  gsap.set(parts, { willChange: 'transform, opacity' });
+  const opening = gsap.timeline({ paused: true, defaults: { duration: 1.3, ease: 'expo.out' } })
+    .from(frame, { opacity: 0, duration: 0.5, ease: 'sine.out' }, 0)
+    .fromTo(frame, { clipPath: `inset(${small} round ${round})` }, { clipPath: `inset(0% 0% 0% round ${round})`, duration: 1.6, ease: 'power3.inOut' }, 0.1)
+    .from(scene, { scale: 1.2, duration: 2.2, ease: 'power3.inOut' }, 0)
+    .from('.site-header', { yPercent: -130 }, 1.05)
+    .from(bar, { opacity: 0, y: -10, duration: 1, stagger: 0.04 }, 1.3)
+    .from(words.words, { opacity: 0, y: 36, stagger: 0.07 }, 1.1)
+    .from('.hero .lead', { opacity: 0, y: 24 }, 1.5)
+    .from('.hero-pill', { autoAlpha: 0, y: 20 }, 1.65);
 
-  // The photo waits until it has loaded, so the zoom is never spent on an empty frame.
-  const zoom = gsap.timeline({ paused: true })
-    .from(scene, { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
-    .from(scene, { scale: 1.12, duration: 2.6, ease: 'expo.out' }, 0);
-
-  const rest = gsap.timeline({ paused: true, defaults: { duration: 1.3, ease: 'expo.out' } })
-    .from('.site-header', { yPercent: -130 }, 0.1)
-    .from($$('.logo, .site-header li, .nav-cta'), { opacity: 0, y: -10, duration: 1, stagger: 0.045 }, 0.45)
-    .from(words.words, { opacity: 0, y: 36, stagger: 0.07 }, 0.35)
-    .from('.hero .lead', { opacity: 0, y: 24 }, 0.8)
-    .from('.hero-pill', { opacity: 0, y: 20 }, 1);
-
-  const loaded = scene.decode().catch(() => {});
-  const ready = Promise.race([loaded, new Promise((done) => setTimeout(done, 600))]);
-  // Start once the rest of this file has run, so setup work can't cause a stutter.
-  ready.then(() => requestAnimationFrame(() => rest.play()));
-  loaded.then(() => requestAnimationFrame(() => zoom.play()));
-  Promise.all([zoom, rest]).then(() => {
+  // Wait for the photo, but not for long on a slow connection. Then start on a fresh frame, clear of setup work.
+  Promise.race([scene.decode().catch(() => {}), new Promise((done) => setTimeout(done, 1000))])
+    .then(() => requestAnimationFrame(() => opening.play()));
+  opening.then(() => {
+    gsap.set(moving, { clearProps: 'transform,opacity,visibility,willChange,clipPath' });
     words.revert();
-    gsap.set([scene, '.site-header', '.hero .lead', '.hero-pill', ...$$('.logo, .site-header li, .nav-cta')], { clearProps: 'transform,opacity,willChange' });
   });
 }
 
