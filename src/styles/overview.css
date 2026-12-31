@@ -1,0 +1,54 @@
+/* Product overview page */
+.overview { --gap: clamp(72px, 9vw, 168px); display: grid; gap: var(--gap); }
+.overview h2 { max-width: 15ch; }
+.overview .ov-top h1 { font-size: clamp(2.6rem, 6.2vw, 9rem); line-height: 1.04; max-width: 13ch; }
+.ov-top, .ov-why, .ov-people, .ov-later, .ov-end { display: grid; gap: 28px; }
+.ov-note { margin-top: 16px; max-width: 42ch; color: var(--soft); }
+.ov-why p { max-width: 40ch; font-size: clamp(1.15rem, 1.5vw, 1.6rem); line-height: 1.45; }
+.ov-why p + p { margin-top: 1em; color: var(--soft); }
+
+/* One booking from both sides, in a rounded panel like the homepage hero */
+.ov-panel { margin-inline: var(--rim); padding: clamp(40px, 6vw, 112px) calc(var(--edge) - var(--rim)); border-radius: 26px; background: var(--tint); overflow: hidden; }
+.ov-head { display: grid; gap: 20px; }
+.ov-head p { max-width: 42ch; color: var(--soft); }
+.ov-sides { display: none; color: var(--soft); }
+.moments { margin-top: clamp(28px, 3vw, 48px); }
+.moments li { display: grid; gap: 10px; padding-block: 22px; border-top: 1px solid var(--line); }
+.m-guest { font-size: clamp(1.25rem, 1.9vw, 2.1rem); line-height: 1.2; font-weight: 500; letter-spacing: -.035em; }
+.m-table i { display: none; }
+.m-table b { display: inline-block; padding: 6px 16px; border: 1.5px solid; border-radius: 99px; font-size: 1.1875rem; font-weight: 700; line-height: 1.35; }
+.m-team { max-width: 38ch; color: var(--soft); }
+.m-table [data-state=held] { border-style: dashed; }
+.m-table [data-state=reserved] { background: rgb(30 30 30 / .14); }
+.m-table [data-state=late] { border-color: var(--red); }
+.m-table [data-state=occupied] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.m-table [data-state=conflict] { background: var(--red); border-color: var(--red); color: var(--paper); }
+.m-table [data-state=available] { background: none; }
+
+.ov-people dl > div { display: grid; gap: 6px; padding-block: clamp(20px, 2vw, 36px); border-top: 1px solid var(--line); }
+.ov-people dt { font-size: clamp(1.25rem, 1.9vw, 2.1rem); line-height: 1.2; font-weight: 500; letter-spacing: -.035em; }
+.ov-people dd { max-width: 44ch; color: var(--soft); }
+.ov-later h2 { font-size: clamp(1.5rem, 2.2vw, 2.6rem); }
+.ov-later p { margin-top: 10px; color: var(--soft); }
+.ov-later ul { display: flex; flex-wrap: wrap; gap: 10px; }
+.ov-later li { padding: 10px 20px; border: 1.5px solid var(--line); border-radius: 99px; line-height: 1.35; }
+.ov-end { justify-items: start; }
+
+@media (min-width: 900px) {
+  .ov-top, .ov-end { grid-template-columns: 7fr 4fr; gap: clamp(40px, 6vw, 160px); align-items: end; }
+  .ov-why, .ov-people, .ov-later { grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 160px); align-items: start; }
+  .ov-why > div { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3vw, 72px); }
+  .ov-why p + p { margin-top: 0; }
+  .ov-panel { border-radius: 36px; }
+  .ov-head { grid-template-columns: 7fr 4fr; gap: clamp(40px, 6vw, 160px); align-items: end; }
+  .ov-people dl > div { grid-template-columns: 2fr 3fr; gap: 28px; align-items: baseline; }
+  .ov-end { align-items: center; }
+  .ov-end .cta { justify-self: end; }
+  .ov-sides, .moments li { display: grid; grid-template-columns: 4fr 3.4fr 4fr; gap: 24px; align-items: center; }
+  .ov-sides { margin-top: clamp(40px, 5vw, 88px); padding-bottom: 14px; }
+  .ov-sides span:nth-child(2) { text-align: center; }
+  .moments { margin-top: 0; }
+  .moments li { padding-block: clamp(20px, 1.9vw, 36px); }
+  .m-table { display: flex; align-items: center; gap: 12px; }
+  .m-table i { display: block; flex: 1; height: 1.5px; background: var(--ink); }
+}

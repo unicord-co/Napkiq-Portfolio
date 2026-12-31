@@ -3,7 +3,7 @@ import '@fontsource-variable/manrope';
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title: string; description: string; intro?: boolean }
+interface Props { title: string; description?: string; intro?: boolean }
 const { title, description, intro = false } = Astro.props;
 // The one official address of this page, without a trailing slash so it matches the links.
 const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
@@ -15,12 +15,12 @@ const url = new URL(path, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    {description && <meta name="description" content={description} />}
+    <meta name="theme-color" content="#efeeeb" />
     <link rel="canonical" href={url} />
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    {description && <meta property="og:description" content={description} />}
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="/images/logo-circle.png" />
     {intro && (

@@ -1,28 +1,28 @@
-/* Palette from the logo: ink #1e1e1e, red #d64238, paper #efeeeb.
-   Red is slightly deeper behind white text so it passes WCAG AA (about 5.1:1).
-   Red is kept for the form button and error messages. */
+/* The brand has three colours, taken from the Napkiq proposal. Use only these.
+   The quieter shades below are the same ink, partly see-through.
+   Off-white on red is only 3.85:1, so text on red must be large and bold (1.1875rem, 700). Never use red for small text. */
 :root {
   --ink: #1e1e1e;
-  --soft: #5b5853;
-  --line: #d9d6d0;
   --paper: #efeeeb;
-  --white: #fff;
-  --red: #c93a30;
-  --red-text: #b02c23;
+  --red: #d64238;
+  --soft: rgb(30 30 30 / .75);   /* quieter text */
+  --line: rgb(30 30 30 / .18);   /* thin lines */
+  --tint: rgb(30 30 30 / .07);   /* panels and hover backgrounds */
   --edge: clamp(20px, 4vw, 120px);
   --nav: 70px;   /* height of the header tab */
-  --rim: 11px;   /* white edge around the hero */
+  --rim: 11px;   /* off-white edge around the hero */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 /* Type and spacing grow with the screen, so wide monitors are used in full. */
 html { font-size: clamp(100%, .5rem + .55vw, 150%); scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.55 'Manrope Variable', system-ui, sans-serif; letter-spacing: -.01em; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 'Manrope Variable', system-ui, sans-serif; letter-spacing: -.01em; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; }
+::selection { background: var(--ink); color: var(--paper); }
 main:focus { outline: none; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 
@@ -34,11 +34,26 @@ h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -.
 .wrap { width: 100%; padding-inline: var(--edge); }
 .lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.45; max-width: 34ch; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; left: 16px; top: -80px; z-index: 20; background: var(--ink); color: var(--white); padding: 12px 18px; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 20; background: var(--ink); color: var(--paper); padding: 12px 18px; }
 .skip:focus { top: 8px; }
 
-.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 5px 28px; border: 0; border-radius: 6px; background: var(--red); color: var(--white); font-size: 1.0625rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.cta:hover { background: #a92d24; }
+/* The main button. The red dot is the one over the "i" in the logo; on hover it grows to fill the button.
+   It's drawn here, not in the HTML, so the form can change the button's words freely. */
+.cta { justify-self: start; position: relative; isolation: isolate; display: inline-flex; align-items: center; min-height: 4rem; padding: 6px 4.5rem 6px 1.75rem; border: 0; border-radius: 99px; overflow: hidden; background: var(--ink); color: var(--paper); font-size: 1.1875rem; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.cta::before, .cta::after { content: ''; position: absolute; top: calc(50% - 1.375rem); right: .625rem; width: 2.75rem; height: 2.75rem; }
+.cta::before { z-index: -1; border-radius: 50%; background: var(--red); }
+.cta::after { background: var(--paper); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") 50% / 1.25rem no-repeat; }
+.cta:is(:focus-visible, :active)::before { scale: 15; }
+.cta:active { scale: .98; }
+@media (hover: hover) {
+  .cta:hover::before { scale: 15; }
+  .cta:hover::after { translate: 2px -2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cta { transition: scale .2s; }
+  .cta::before { transition: scale .7s cubic-bezier(.65, 0, .35, 1); }
+  .cta::after { transition: translate .3s; }
+}
 @media (min-width: 640px) {
   h1 { font-size: 13vw; }
 }

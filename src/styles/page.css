@@ -1,15 +1,3 @@
-/* Inner pages. The two-column layout (.request) is shared with the form, so it is in form.css. */
-/* A plain list with a line above each item */
-.rows li { padding-block: clamp(22px, 2vw, 40px); border-top: 1px solid var(--line); }
-.rows p { margin-top: 10px; color: var(--soft); max-width: 56ch; }
-.page-intro > .small { margin-top: 20px; max-width: 44ch; }
-.page-intro .cta { margin-top: 28px; }
-.section-name { margin-bottom: 14px; color: var(--soft); font-weight: 600; }
-.request .later-title { margin-top: clamp(40px, 4vw, 72px); font-size: clamp(1.6rem, 2.6vw, 3rem); }
-.later-title + .small { margin: 10px 0 24px; }
-.more { margin-top: clamp(48px, 6vw, 104px); }
-.more h2 { max-width: none; font-size: 1.25rem; font-weight: 600; letter-spacing: -.025em; }
-.more ul { display: grid; gap: 12px; margin-top: 18px; }
-.more a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 12px 24px; border-radius: 20px; background: var(--paper); font-size: 1.125rem; font-weight: 600; text-decoration: none; transition: background-color .2s; }
-.more a:hover { background: #e2e0db; }
-@media (min-width: 640px) { .more ul { grid-template-columns: 1fr 1fr; } }
+/* Inner pages. The height keeps the footer near the bottom while a page is empty. */
+.page { min-height: 70svh; padding-block: clamp(40px, 6vw, 88px) clamp(72px, 9vw, 128px); }
+.page h1 { font-size: clamp(2.6rem, 5.2vw, 7.6rem); }

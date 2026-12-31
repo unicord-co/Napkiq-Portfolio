@@ -1,35 +1,14 @@
 ---
-// The layout for every inner page: heading on the left, a list of points on the right, then links to the rest of its section.
+// The layout for every inner page: its name as the heading, then whatever the page puts inside.
 import Site from './Site.astro';
-import Cta from '../components/Cta.astro';
-import { navbar } from '../data/links';
-interface Props { title: string; description: string; heading: string; lead: string; points: [heading: string, text: string][]; planned?: boolean }
-const { title, description, heading, lead, points, planned = true } = Astro.props;
-const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
-const [section, links] = navbar.find(([, links]) => links.some(([, href]) => href === path)) ?? ['', []];
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
 ---
-<Site title={title} description={description}>
-  <section class="request" aria-labelledby="page-title">
-    <div class="wrap request-grid">
-      <div class="page-intro">
-        {section && <p class="section-name">{section}</p>}
-        <h1 id="page-title">{heading}</h1>
-        <p class="lead">{lead}</p>
-        {planned && <p class="small">Napkiq is still being built and isn’t on sale yet. This is our plan for the first version, and it may change.</p>}
-        <Cta />
-      </div>
-      <div>
-        <ul class="rows">
-          {points.map(([name, text]) => <li><h2>{name}</h2><p>{text}</p></li>)}
-        </ul>
-        <slot />
-      </div>
+<Site title={`${title} | Napkiq`} description={description}>
+  <section class="page" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 id="page-title">{title}</h1>
+      <slot />
     </div>
-    {section && (
-      <nav class="wrap more" aria-label="Keep exploring">
-        <h2>Keep exploring</h2>
-        <ul>{links.filter(([, href]) => href && href !== path).map(([name, href]) => <li><a href={href}>{name} <span aria-hidden="true">→</span></a></li>)}</ul>
-      </nav>
-    )}
   </section>
 </Site>

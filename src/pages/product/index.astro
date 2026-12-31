@@ -1,16 +1,80 @@
 ---
-import Page from '../../layouts/Page.astro';
+import Site from '../../layouts/Site.astro';
+import Cta from '../../components/Cta.astro';
 
-const points: [string, string][] = [
-  ['Table booking', 'Guests book in the app and pick the exact table. The booking shows on your floor straight away.'],
-  ['Live floor', 'One live floor map shows who’s seated, who’s due and what’s free, for every outlet you run.'],
-  ['Billing', 'Every billing screen shows the same open tables, and the bill carries every item, add-on, discount and tax.'],
+// One booking, seen from both sides. The middle column is what the table shows.
+const moments = [
+  ['Picks a table and starts to pay', 'held', 'Held', 'Nobody else can book it.'],
+  ['Pays for the booking', 'reserved', 'Reserved', 'The booking is on your floor map.'],
+  ['Runs late', 'late', 'Late', 'Your own waiting time and late charge apply.'],
+  ['Arrives', 'occupied', 'Occupied', 'One tap checks them in. Food ordered ahead goes to the kitchen.'],
+  ['Stays past their time', 'conflict', 'Conflict', 'You get an alert nobody can ignore, and your team decides what to do.'],
+  ['Pays and leaves', 'available', 'Available', 'The bill is done, and the table is ready for the next party.'],
 ];
+const people = [
+  ['Owner', 'Every outlet in the business, with its prices and discounts.'],
+  ['Franchise owner', 'Their own outlet and no other. They can’t change occasion prices or default discounts.'],
+  ['Floor team', 'The live floor, check-ins and bills. Several people can work at once.'],
+];
+const later = ['Zomato and Swiggy orders', 'WhatsApp marketing', 'Inventory', 'Recipes', 'Central kitchen', 'Vendors', 'Document vault'];
 ---
-<Page
-  title="Restaurant Operating Platform Overview | Napkiq"
-  description="See what Napkiq brings together: table booking, a live floor map and billing for restaurants and cafés in India. In development."
-  heading="One screen for the whole restaurant."
-  lead="Who’s booked, who’s seated and who’s ready to pay, all in one place."
-  points={points}
-/>
+<Site
+  title="Restaurant Operating Platform: Product Overview | Napkiq"
+  description="Napkiq brings table booking, a live floor map and billing together for restaurants with more than one outlet in India. In development."
+>
+  <div class="page overview">
+    <section class="wrap ov-top" aria-labelledby="page-title">
+      <h1 id="page-title">Bookings, tables and bills in one place.</h1>
+      <div>
+        <p class="lead">Napkiq is a restaurant operating platform for small food businesses in India, especially those with more than one outlet.</p>
+        <p class="ov-note">We’re still building it. This is our plan for the first version, and it may change.</p>
+      </div>
+    </section>
+
+    <section class="wrap ov-why" aria-labelledby="why-title">
+      <h2 id="why-title">Today, every shift runs on someone’s memory.</h2>
+      <div>
+        <p>Bookings come in on WhatsApp. Nobody can see the whole floor. Refunds and late arrivals depend on who’s on duty.</p>
+        <p>The big systems are made for large chains, with the cost and complexity to match. Napkiq is for everyone in between.</p>
+      </div>
+    </section>
+
+    <section class="ov-panel" aria-labelledby="sync-title">
+      <div class="ov-head">
+        <h2 id="sync-title">Your guest does this. You see that.</h2>
+        <p>Guests use the Napkiq app. Your team uses the restaurant console. Both show the same live table.</p>
+      </div>
+      <div class="ov-sides" aria-hidden="true"><span>Your guest</span><span>The table</span><span>Your team</span></div>
+      <ol class="moments">
+        {moments.map(([guest, state, label, team]) => (
+          <li>
+            <p class="m-guest"><span class="sr">Your guest: </span>{guest}</p>
+            <p class="m-table"><i aria-hidden="true"></i><b data-state={state}><span class="sr">The table shows: </span>{label}</b><i aria-hidden="true"></i></p>
+            <p class="m-team"><span class="sr">Your team: </span>{team}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="wrap ov-people" aria-labelledby="people-title">
+      <h2 id="people-title">Everyone sees only what they need.</h2>
+      <dl>
+        {people.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="wrap ov-later" aria-labelledby="later-title">
+      <div>
+        <h2 id="later-title">Planned for later</h2>
+        <p>These won’t be in the first version.</p>
+      </div>
+      <ul>{later.map((name) => <li>{name}</li>)}</ul>
+    </section>
+
+    <section class="wrap ov-end" aria-labelledby="end-title">
+      <h2 id="end-title">Want this in your restaurant?</h2>
+      <Cta />
+    </section>
+  </div>
+  <script>import '../../scripts/overview';</script>
+</Site>

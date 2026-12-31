@@ -1,4 +1,4 @@
-// Every link in the navbar and footer lives here, so the two always match. The inner pages use it for their "Keep exploring" links too.
+// Every link in the navbar and footer lives here, so the two always match.
 export type Link = [text: string, address: string];
 
 // Each address matches a file in src/pages. Leave an address empty until its page exists: the item then shows but can't be clicked.
