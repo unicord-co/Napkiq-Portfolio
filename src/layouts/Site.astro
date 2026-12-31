@@ -4,6 +4,8 @@ import '../styles/site.css';
 import Footer from '../components/Footer.astro';
 interface Props { title: string; description: string; showCta?: boolean; intro?: boolean }
 const { title, description, showCta = true, intro = false } = Astro.props;
+// The one official address of this page, without a trailing slash so it matches the links.
+const url = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site).href;
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -13,6 +15,8 @@ const { title, description, showCta = true, intro = false } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={url} />
+    <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
