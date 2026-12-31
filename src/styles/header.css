@@ -8,7 +8,24 @@
 .logo { display: flex; align-items: center; min-height: 44px; width: 128px; }
 /* The logo file has wide empty margins. This crops them without touching the file. */
 .logo img { width: 100%; aspect-ratio: 2.75; object-fit: cover; object-position: 50% 53%; }
-.site-header nav { display: none; }
+.header-row nav { display: none; }
+
+/* Phone and tablet menu. Its two lines cross into an X while it is open. */
+.menu-button { position: relative; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: inherit; cursor: pointer; }
+.menu-button span { position: absolute; left: 13px; top: 21px; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); translate: 0 -3.5px; transition: translate .25s, rotate .25s; }
+.menu-button span + span { translate: 0 3.5px; }
+.site-header:has(:popover-open) .menu-button span { translate: 0; rotate: 45deg; }
+.site-header:has(:popover-open) .menu-button span + span { rotate: -45deg; }
+.phone-menu { position: absolute; inset: calc(var(--nav) + 8px) 12px auto; width: auto; max-width: 34rem; height: auto; max-height: none; margin: 0 auto; padding: 24px 22px 22px; border: 0; border-radius: 26px; background: var(--white); color: var(--ink); box-shadow: 0 14px 44px rgb(0 0 0 / .32); opacity: 0; translate: 0 -8px; transition: opacity .2s, translate .2s, display .2s allow-discrete, overlay .2s allow-discrete; }
+.phone-menu:popover-open { opacity: 1; translate: 0; }
+@starting-style { .phone-menu:popover-open { opacity: 0; translate: 0 -8px; } }
+.phone-menu nav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+.phone-menu h2 { max-width: none; font-size: .9375rem; font-weight: 400; letter-spacing: -.01em; line-height: 1.4; color: var(--soft); }
+.phone-menu li a { display: flex; align-items: center; min-height: 44px; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.phone-menu li a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+.phone-menu .nav-cta { display: flex; justify-content: center; min-height: 52px; margin-top: 20px; font-size: 1rem; }
+@media (max-width: 1079px) { .header-row > .nav-cta { margin-left: auto; } }
+
 @media (min-width: 900px) {
   :root { --nav: 4.75rem; }
   .site-header { padding-inline: 20px 11px; }
@@ -17,20 +34,25 @@
 @media (max-width: 380px) { .logo { width: 112px; } }
 @media (max-width: 480px) {
   .site-header { padding-inline: 10px 8px; border-radius: 0 0 26px 26px; }
-  .nav-cta { padding-inline: 16px; font-size: .875rem; }
+  .header-row { gap: 8px; }
+  .header-row > .nav-cta { padding-inline: 15px; font-size: .875rem; }
+  .header-row > .nav-cta svg { display: none; }
 }
+/* Very narrow phones: the button moves out of the bar. It is still inside the menu. */
+@media (max-width: 350px) { .header-row > .nav-cta { display: none; } }
 /* The links need room beside the logo and the button. */
 @media (min-width: 1080px) {
   .header-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; }
-  .nav-cta { justify-self: end; }
-  .site-header nav { display: block; }
-  .site-header nav > ul { display: flex; gap: clamp(18px, 1.85vw, 40px); }
-  .site-header nav :is(a, button) { display: flex; white-space: nowrap; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 500; letter-spacing: -.01em; text-decoration: none; }
-  .site-header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
-  .site-header nav li { position: relative; }
-  .site-header nav button { gap: 6px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-  .site-header nav button svg { transition: rotate .25s; }
-  .site-header nav [aria-expanded=true] svg { rotate: 180deg; }
+  .header-row > .nav-cta { justify-self: end; }
+  .menu-button, .phone-menu { display: none; }
+  .header-row nav { display: block; }
+  .header-row nav > ul { display: flex; gap: clamp(18px, 1.85vw, 40px); }
+  .header-row nav :is(a, button) { display: flex; white-space: nowrap; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 500; letter-spacing: -.01em; text-decoration: none; }
+  .header-row nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .header-row nav li { position: relative; }
+  .header-row nav button { gap: 6px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .header-row nav button svg { transition: rotate .25s; }
+  .header-row nav [aria-expanded=true] svg { rotate: 180deg; }
   /* The empty space at the top keeps the menu open while the pointer moves down to it. */
   .menu { position: absolute; top: 100%; left: -22px; padding-top: calc((var(--nav) - 44px) / 2 + 6px); visibility: hidden; opacity: 0; translate: 0 -6px; transition: opacity .2s, translate .2s, visibility .2s; }
   [aria-expanded=true] + .menu { visibility: visible; opacity: 1; translate: 0; }

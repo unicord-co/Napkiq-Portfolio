@@ -11,7 +11,7 @@ if (document.documentElement.classList.contains('opening')) {
   const frame = $('.hero-frame');
   const scene = $<HTMLImageElement>('.hero-scene');
   const words = SplitText.create('.hero h1', { type: 'words' });
-  const bar = $$('.logo, .site-header nav > ul > li, .nav-cta');
+  const bar = $$('.logo, .header-row nav > ul > li, .header-row > .nav-cta, .menu-button');
   const moving = [frame, scene, '.site-header', ...bar, ...words.words, '.hero .lead', '.hero-pill'];
   const round = getComputedStyle(frame).borderTopLeftRadius;
   const small = innerWidth < 900 ? '52% 24% 14%' : '46% 35% 14%'; // a small window around the lamp

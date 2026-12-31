@@ -24,5 +24,18 @@ const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
       Get Early Access
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
     </a>
+    <!-- Phones and tablets: this button opens the menu below. The browser handles closing it with Escape or a tap outside. -->
+    <button type="button" class="menu-button" popovertarget="phone-menu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <div class="phone-menu" id="phone-menu" popover>
+    <nav aria-label="Main">
+      {navbar.map(([text, links]) => (
+        <div>
+          <h2>{text}</h2>
+          <ul>{links.filter(([, href]) => href).map(([name, href]) => <li><a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+    <a class="nav-cta" href={earlyAccess} aria-current={path === earlyAccess ? 'page' : undefined}>Get Early Access</a>
   </div>
 </header>

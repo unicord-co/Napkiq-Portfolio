@@ -1,5 +1,5 @@
 // Navbar dropdowns: open on hover with a mouse, and on click, tap or keyboard.
-const buttons = [...document.querySelectorAll<HTMLButtonElement>('.site-header nav button')];
+const buttons = [...document.querySelectorAll<HTMLButtonElement>('.header-row nav button')];
 const open = (button?: HTMLButtonElement) => buttons.forEach((b) => b.setAttribute('aria-expanded', String(b === button)));
 let mouse = false;
 
@@ -16,7 +16,7 @@ for (const button of buttons) {
     open(hovered || button.getAttribute('aria-expanded') === 'false' ? button : undefined);
   });
 }
-document.addEventListener('pointerdown', (e) => { if (!(e.target as Element).closest('.site-header nav')) open(); });
+document.addEventListener('pointerdown', (e) => { if (!(e.target as Element).closest('.header-row nav')) open(); });
 document.addEventListener('keydown', (e) => {
   const button = buttons.find((b) => b.getAttribute('aria-expanded') === 'true');
   if (e.key !== 'Escape' || !button) return;
