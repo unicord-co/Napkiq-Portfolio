@@ -11,7 +11,7 @@ export const contact = '/contact';
 export const navbar: [string, Link[]][] = [['Product', product], ['For Businesses', businesses], ['For Guests', guests], ['About Us', about]];
 export const footer: [string, Link[]][] = [
   ['Product', product], ['For Businesses', businesses], ['For Guests', guests],
-  ['Company', [...about, ['FAQs', ''], ['Contact Us', contact], ['Get Early Access ↗', contact]]],
+  ['Company', [...about, ['FAQs', '/#faq'], ['Contact Us', contact], ['Get Early Access ↗', contact]]],
 ];
 
 // Add the real addresses here. While one is empty, the item shows but can't be clicked.

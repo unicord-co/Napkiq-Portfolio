@@ -1,8 +1,22 @@
 ---
 import Site from '../layouts/Site.astro';
+import { contact } from '../lib/links';
 
 // Restaurants using the test version. Only list places that have agreed to be named.
 const testers = ['Break O’ Clock', 'Frenzy', 'Salt N’ Pepper', 'StoneOven', 'Baithak'];
+
+// The first four always show. The rest wait behind the button.
+const shown = 4;
+const faqs = [
+  ['Who is Napkiq for?', 'Small food businesses in India, especially those with more than one outlet: restaurants, cafés, bars, clubs, cloud kitchens and QSRs. If you’ve outgrown the notebook and WhatsApp but don’t need big, expensive restaurant management software, we’re building it for you.'],
+  ['Can I use Napkiq today?', 'Not yet. We’re still building it, and a few restaurants are using a test version in their outlets. What you read here is our plan for the first version, and it may change.'],
+  ['I have more than one outlet. Can I see them all?', 'Yes, that’s the plan. You’ll switch between outlets and see each floor live. If a franchise owner runs one of them, they’ll see only their own.'],
+  ['What happens if two parties have the same table?', 'Napkiq will warn you when one party is still seated and the next is due. You can move the new party, ask them to wait, or give the first party more time. It will never decide for you.'],
+  ['What if a guest cancels or turns up late?', 'Guests will see their refund before they cancel. The earlier they cancel, the more they get back, and in the last hour there’s no refund. For late guests, you’ll set the wait and any late charge, and Napkiq will apply the same rule every night.'],
+  ['Will the bills work for GST?', 'They’re being built to show your logo, GSTIN and FSSAI number, with every item, add-on, discount and tax.'],
+  ['Does Napkiq work with Zomato and Swiggy?', 'Not in the first version. We plan to bring those delivery orders in later, next to your table orders.'],
+  ['What happens when I request early access?', 'You tell us about your business, and we register your interest. You won’t get the product straight away, and you’re not committing to buy anything.'],
+];
 
 ---
 <Site
@@ -28,6 +42,27 @@ const testers = ['Break O’ Clock', 'Frenzy', 'Salt N’ Pepper', 'StoneOven', 
     <div class="names">
       <ul>{testers.map((name) => <li>{name}</li>)}</ul>
       <ul aria-hidden="true">{testers.map((name) => <li>{name}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-side">
+        <h2 id="faq-title">What restaurant owners ask us</h2>
+        <p>Want Napkiq in your restaurant? <a href={contact}>Request early access</a></p>
+      </div>
+      <div>
+        <div class="faq-list">
+          {faqs.slice(0, shown).map(([question, answer], i) => <details open={i === 0}><summary>{question}</summary><div class="answer"><p>{answer}</p></div></details>)}
+          <div id="faq-more">
+            {faqs.slice(shown).map(([question, answer]) => <details><summary>{question}</summary><div class="answer"><p>{answer}</p></div></details>)}
+          </div>
+        </div>
+        <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-more">
+          <span>Show more questions</span>
+          <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" /></svg>
+        </button>
+      </div>
     </div>
   </section>
 
