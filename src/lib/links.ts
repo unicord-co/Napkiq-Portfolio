@@ -15,6 +15,6 @@ export const footer: [string, Link[]][] = [
 ];
 
 // Add the real addresses here. While one is empty, the item shows but can't be clicked.
-export const social = { Instagram: '', LinkedIn: '', X: '' };
+export const social = { Instagram: '', LinkedIn: '' };
 export const legal: Link[] = [['Privacy Policy', ''], ['Terms & Conditions', '']];
 export const unicord = '';
