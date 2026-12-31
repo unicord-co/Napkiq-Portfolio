@@ -1,0 +1,43 @@
+/* Features page. The top, panel and ending come from overview.css. */
+
+/* Short codes to try, on an ink panel */
+.try { display: grid; gap: 36px; background: var(--ink); color: var(--paper); }
+.try :focus-visible { outline-color: var(--paper); }
+.try-text > p { margin-top: 18px; max-width: 34ch; font-size: clamp(1.0625rem, 1.3vw, 1.4rem); color: rgb(239 238 235 / .8); }
+.codes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+.codes button { display: grid; gap: 4px; padding: clamp(16px, 1.7vw, 32px); border: 1.5px solid rgb(239 238 235 / .35); border-radius: 22px; background: none; color: inherit; text-align: left; line-height: 1.25; cursor: pointer; touch-action: manipulation; transition: background-color .2s, color .2s, border-color .2s; }
+.codes button:disabled { cursor: default; }
+.codes b { font-size: clamp(2rem, 3.6vw, 4.4rem); line-height: 1; font-weight: 500; letter-spacing: -.045em; }
+.codes button:active { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+@media (hover: hover) { .codes button:enabled:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); } }
+
+.tickets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: center; }
+.ticket { padding: clamp(16px, 2vw, 36px); border-radius: 22px; background: var(--paper); color: var(--ink); line-height: 1.35; }
+.ticket h3 { font-size: clamp(1.25rem, 1.9vw, 2.1rem); font-weight: 500; letter-spacing: -.035em; }
+/* Room for all four dishes, so nothing jumps when one is added */
+.ticket ul { --row: 3.1rem; height: calc(4 * var(--row)); margin-top: 14px; border-top: 1px solid var(--line); }
+.ticket li { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: var(--row); border-bottom: 1px solid var(--line); line-height: 1.15; }
+.ticket li[hidden] { display: none; }
+.ticket li b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ticket p { margin-top: 14px; font-size: .9375rem; color: var(--soft); }
+.try-note { grid-column: 1 / -1; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: .9375rem; color: rgb(239 238 235 / .8); }
+.try-reset { min-height: 44px; padding: 0; border: 0; background: none; color: var(--paper); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* The full list */
+.groups { display: grid; gap: clamp(56px, 6vw, 112px); }
+.groups section { display: grid; gap: 24px; }
+.groups li { padding-block: clamp(20px, 1.9vw, 34px); border-top: 1px solid var(--line); }
+.groups h3 { font-size: clamp(1.25rem, 1.7vw, 1.9rem); font-weight: 500; letter-spacing: -.035em; }
+.groups li p { margin-top: 8px; max-width: 38ch; color: var(--soft); }
+.groups-later { font-size: clamp(1.0625rem, 1.3vw, 1.4rem); }
+.groups-later a { text-underline-offset: 4px; }
+
+@media (min-width: 700px) {
+  .groups ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 3vw, 72px); }
+}
+@media (min-width: 900px) {
+  .try { grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 160px); align-items: center; }
+  .groups section { grid-template-columns: 4fr 8fr; gap: clamp(28px, 4vw, 100px); align-items: start; }
+  .groups h2 { position: sticky; top: 32px; }
+  .groups-later { padding-left: calc((100% - clamp(28px, 4vw, 100px)) / 3 + clamp(28px, 4vw, 100px)); }
+}

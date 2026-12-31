@@ -1,5 +1,89 @@
 ---
-import Page from '../../layouts/Page.astro';
+import Site from '../../layouts/Site.astro';
+import Cta from '../../components/Cta.astro';
+
+// Dishes for the short code example. The first is on the order from the start.
+const dishes = [['PT', 'Paneer tikka'], ['BN', 'Butter naan'], ['DM', 'Dal makhani'], ['ML', 'Mango lassi']];
+const tickets = [['Kitchen', 'Sent as soon as it’s added.'], ['Bill', 'GST and discounts are added for you.']];
+
+const groups = [
+  { name: 'Bookings', features: [
+    ['Fees for each occasion', 'Set one fee for birthdays and another for business dinners, in each outlet.'],
+    ['Big tables for big groups', 'Choose the smallest party each table size can take.'],
+    ['No double bookings', 'A table is held for one guest while they pay.'],
+    ['Automatic refunds', 'The same refund rules apply whether the guest cancels or your team does.'],
+  ] },
+  { name: 'Floor', features: [
+    ['Live floor map', 'See which tables are free, booked or in use without asking anyone.'],
+    ['Late and overlap alerts', 'Your team hears about it when a guest is late or a table is still in use.'],
+    ['Table blocking', 'Take a table out of booking at any time. Bookings already made stay in place.'],
+  ] },
+  { name: 'Kitchen', features: [
+    ['Add-ons', 'Extras have their own price, and show on both the kitchen ticket and the bill.'],
+    ['Early orders stand out', 'Food ordered before the visit has its own look, so the kitchen can spot it.'],
+    ['Order progress', 'The kitchen marks food as preparing, then ready, and your floor team is told.'],
+  ] },
+  { name: 'Billing', features: [
+    ['Your own bill', 'Add your logo, GSTIN and FSSAI number.'],
+    ['GST by item or category', 'Set the rates once, and they’re added to every bill.'],
+    ['Discounts on record', 'Set a usual discount and change it on any bill. Discounts your team adds are recorded.'],
+    ['Offers with dates', 'Run a weekly, monthly or festival offer. It stops working when it ends.'],
+  ] },
+  { name: 'Outlets', features: [
+    ['Each outlet, its own setup', 'Tables, fees, short codes and bills can differ from outlet to outlet.'],
+    ['Franchise access', 'A franchise owner sees their own outlet and no other.'],
+  ] },
+];
 ---
-<Page title="Features">
-</Page>
+<Site
+  title="Features: Booking, Floor, Kitchen & Billing | Napkiq"
+  description="The features planned for Napkiq’s first version: table booking, live floor map, kitchen orders, GST billing and more than one outlet. In development."
+>
+  <div class="page overview feat">
+    <section class="wrap ov-top" aria-labelledby="page-title">
+      <h1 id="page-title">The features, in plain words.</h1>
+      <div>
+        <p class="lead">What Napkiq will do for your bookings, floor, kitchen, bills and outlets.</p>
+        <p class="ov-note">We’re still building it. This is our plan for the first version, and it may change.</p>
+      </div>
+    </section>
+
+    <section class="ov-panel try" aria-labelledby="try-title">
+      <div class="try-text">
+        <h2 id="try-title">Two letters, and it’s on the order.</h2>
+        <p>Short codes save your team from searching the menu. Tap one to try it.</p>
+        <!-- The script turns these on -->
+        <div class="codes" role="group" aria-label="Short codes">
+          {dishes.map(([code, dish]) => <button type="button" disabled data-dish={dish}><b>{code}</b><span>{dish}</span></button>)}
+        </div>
+        <p class="sr" role="status"></p>
+      </div>
+      <div class="tickets">
+        {tickets.map(([name, note]) => (
+          <div class="ticket">
+            <h3>{name}</h3>
+            <ul>{dishes.map(([, dish], i) => <li data-dish={dish} hidden={i > 0}><span>{dish}</span><b>1</b></li>)}</ul>
+            <p>{note}</p>
+          </div>
+        ))}
+        <p class="try-note">A made-up order, as an example. <button type="button" class="try-reset" hidden>Start again</button></p>
+      </div>
+    </section>
+
+    <div class="wrap groups">
+      {groups.map(({ name, features }) => (
+        <section aria-labelledby={`group-${name}`}>
+          <h2 id={`group-${name}`}>{name}</h2>
+          <ul>{features.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ul>
+        </section>
+      ))}
+      <p class="groups-later">Looking for Zomato, Swiggy, inventory or a document vault? <a href="/product#later-title">They’re planned for later.</a></p>
+    </div>
+
+    <section class="wrap ov-end" aria-labelledby="end-title">
+      <h2 id="end-title">Want this in your restaurant?</h2>
+      <Cta />
+    </section>
+  </div>
+  <script>import '../../scripts/features';</script>
+</Site>
