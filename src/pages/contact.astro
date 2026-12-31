@@ -1,5 +1,6 @@
 ---
-import Site from '../../../layouts/Site.astro';
+import Site from '../layouts/Site.astro';
+import Social from '../components/Social.astro';
 
 // Where requests are sent. Set PUBLIC_EARLY_ACCESS_URL in .env (see .env.example).
 const endpoint = import.meta.env.PUBLIC_EARLY_ACCESS_URL ?? '';
@@ -9,20 +10,21 @@ const kinds = ['Restaurant', 'Café', 'Cloud kitchen', 'QSR', 'Something else'];
 const outlets = ['1', '2 to 5', '6 to 10', 'More than 10'];
 ---
 <Site
-  title="Early Access: Restaurant Management Software | Napkiq"
+  title="Contact Us & Get Early Access | Napkiq"
   description="Run a restaurant, café, cloud kitchen or QSR in India? Tell us about your busy nights and request early access to Napkiq, now in development."
-  showCta={false}
 >
   <section class="request" aria-labelledby="request-title">
     <div class="wrap request-grid">
       <div>
         <h1 id="request-title">Request early access</h1>
-        <p class="lead">You’ve seen our Saturday night. Now tell us about yours.</p>
+        <p class="lead">What does your Saturday night look like? Tell us about it.</p>
         <ul class="notes">
           <li>We’re still building Napkiq. It hasn’t launched yet.</li>
           <li>Your request registers your interest. You won’t get the product straight away.</li>
           <li>You’re not committing to buy anything.</li>
         </ul>
+        <h2 class="follow">Follow Napkiq</h2>
+        <Social />
       </div>
 
       <div class="form-card">
@@ -84,7 +86,7 @@ const outlets = ['1', '2 to 5', '6 to 10', 'More than 10'];
         <div id="done" hidden>
           <h2 id="done-title" tabindex="-1">Got it. Thanks for telling us.</h2>
           <p>Your request is in. We’re still building Napkiq, so there’s nothing for you to set up yet.</p>
-          <p><a href="/#floor-map">Run the demo floor while you’re here</a></p>
+          <p><a href="/">Back to the homepage</a></p>
         </div>
       </div>
     </div>
