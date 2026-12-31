@@ -1,0 +1,16 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const points: [string, string][] = [
+  ['Choose dishes ahead', 'Pick what you’d like to eat after you book your table.'],
+  ['Cooked when you’re there', 'The kitchen only gets your order when you check in, so it isn’t cooked before you arrive.'],
+  ['One bill at the end', 'Order more at the table if you like. It all goes on the same bill.'],
+];
+---
+<Page
+  title="Pre-order Food Before You Arrive | Napkiq"
+  description="Choose your dishes when you book. The kitchen gets your order when you check in. Coming with the first version of Napkiq."
+  heading="Order before you arrive."
+  lead="Hungry already? Choose your dishes ahead of time."
+  points={points}
+/>

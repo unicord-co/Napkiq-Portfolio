@@ -1,0 +1,34 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const points: [string, string][] = [
+  ['See every table without walking the room', 'Who’s seated? Who’s due? What’s free? One live floor map answers for every outlet you run.'],
+  ['Check guests in with one tap', 'Did they order ahead? The kitchen ticket goes out at the same moment.'],
+  ['Spot a double booking before the guests do', 'When one party is still seated and the next is due, you get an alert nobody can ignore. Move the new party, ask them to wait, or give the first more time. Your team always makes the call.'],
+  ['Decide how late is too late', 'Ten minutes? Thirty? Set the wait and any late charge once. Napkiq then applies the same rule every night, whoever’s on shift.'],
+  ['Bill from any counter', 'Every billing screen shows the same open tables, so nobody queues for the one computer that has the bill.'],
+  ['Hand over a complete GST bill', 'Your logo, GSTIN and FSSAI number are on it, with every item, add-on, discount and tax.'],
+  ['See every outlet’s floor', 'Switch between outlets and see each floor as it is right now. Does a franchise owner run one of them? They’ll see that one and nothing else.'],
+];
+
+const later: [string, string][] = [
+  ['Zomato and Swiggy orders', 'See delivery orders next to your table orders.'],
+  ['WhatsApp marketing', 'Send your guests offers and updates.'],
+  ['Restaurant inventory', 'Know what’s in stock at each outlet.'],
+  ['Recipe management', 'Serve the same dish from every kitchen.'],
+  ['Central kitchen', 'Send supplies from one kitchen to all your outlets.'],
+  ['Vendor management', 'Keep track of your suppliers in one place.'],
+  ['Document vault', 'Keep licences and compliance papers together.'],
+];
+---
+<Page
+  title="Features: Floor Map, Check-in & GST Billing | Napkiq"
+  description="Live floor map, one-tap check-in, double booking alerts, late arrival rules and GST bills. See what Napkiq is building."
+  heading="What your team will be able to do."
+  lead="From the front door to the bill, here’s what we’re building first."
+  points={points}
+>
+  <h2 class="later-title">Planned for later</h2>
+  <p class="small">These won’t be in the first version, and they may change.</p>
+  <ul class="rows">{later.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ul>
+</Page>

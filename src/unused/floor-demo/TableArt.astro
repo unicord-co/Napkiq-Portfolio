@@ -1,6 +1,6 @@
 ---
 // A table seen from above: a top, its chairs, and a dot for each seated guest.
-import type { Shape } from '../lib/floor';
+import type { Shape } from './floor';
 interface Props { shape: Shape; number?: number | string; guests?: number }
 const { shape, number, guests = 0 } = Astro.props;
 const w = shape === 'wide' ? 160 : 100;

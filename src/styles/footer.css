@@ -1,0 +1,32 @@
+/* Footer. Same ink as the round logo, so the logo sits in it cleanly. */
+footer { background: var(--ink); color: var(--paper); overflow: hidden; }
+footer :focus-visible { outline-color: var(--paper); }
+.footer-main { display: grid; gap: 44px; padding-block: clamp(56px, 6vw, 110px); }
+.footer-brand { display: grid; justify-items: start; gap: 14px; }
+.footer-logo { display: block; }
+.social { display: flex; gap: 8px; margin-left: -11px; }
+.social :is(a, span) { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.social a { transition: background-color .2s; }
+.social a:hover { background: rgb(128 128 128 / .22); }
+/* Trims the empty edge around the wordmark. The file itself is unchanged. */
+.footer-brand img { flex: none; width: clamp(110px, 10vw, 200px); aspect-ratio: 1.9; object-fit: cover; margin-left: clamp(-20px, -1vw, -11px); }
+.footer-brand p { max-width: 26ch; color: #c4c0b8; }
+footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+footer nav h2 { font-size: 1rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: #aba69e; margin-bottom: 6px; }
+footer nav a, .footer-end a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; text-underline-offset: 6px; }
+footer nav a { font-size: 1.0625rem; line-height: 1.3; font-weight: 500; }
+footer nav a[href]:hover, .footer-end a:hover { text-decoration: underline; }
+.footer-end { display: grid; gap: 4px 32px; align-items: center; padding-block: 20px 28px; color: #c4c0b8; font-size: 1rem; }
+.footer-end ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.footer-end li { display: flex; align-items: center; min-height: 44px; }
+.footer-end::before { content: ''; grid-column: 1 / -1; height: 1px; margin-bottom: 14px; background: #4a4844; }
+.footer-end .powered { color: var(--paper); font-weight: 600; }
+@media (min-width: 640px) {
+  footer nav { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+}
+@media (min-width: 900px) {
+  .footer-end { grid-template-columns: 1fr auto auto; }
+}
+@media (min-width: 1080px) {
+  .footer-main { grid-template-columns: 4fr 9fr; gap: clamp(40px, 6vw, 160px); align-items: start; }
+}

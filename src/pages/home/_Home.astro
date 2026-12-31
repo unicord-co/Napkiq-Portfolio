@@ -1,0 +1,60 @@
+---
+import Site from '../../layouts/Site.astro';
+import { earlyAccess } from '../../data/links';
+import { faqs } from '../../data/faqs';
+
+// Restaurants using the test version. Only list places that have agreed to be named.
+const testers = ['Break O’ Clock', 'Frenzy', 'Salt N’ Pepper', 'StoneOven', 'Baithak'];
+
+// The first four always show. The rest wait behind the button.
+const shown = 4;
+---
+<Site
+  intro
+  title="Restaurant Table Booking & Billing Software | Napkiq"
+  description="Run your restaurant from one screen: table booking, live floor and billing for restaurants and cafés in India. In development. Request early access."
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-frame">
+      <img class="hero-scene" src="/images/homebg.webp" alt="A table set for two with a glowing red lamp, on a rooftop restaurant at night with city lights behind" width="1672" height="941" fetchpriority="high" />
+      <div class="hero-copy">
+        <h1 id="hero-title">Run your restaurant <br />from one screen.</h1>
+        <p class="lead">Napkiq is the restaurant operating platform that shows you who’s booked, who’s seated and who’s ready to pay.</p>
+      </div>
+      <p class="hero-pill">Table booking <span>·</span> Live floor <span>·</span> Billing</p>
+      <!-- Bends the photo at the edges of the glass label above. -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 52%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22x%22%3E%3Cstop stop-color=%22%23f00%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22y%22 x2=%220%22 y2=%221%22%3E%3Cstop stop-color=%22%230f0%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22/%3E%3C/linearGradient%3E%3Cfilter id=%22b%22 x=%22-20%25%22 y=%22-50%25%22 width=%22140%25%22 height=%22200%25%22%3E%3CfeGaussianBlur stdDeviation=%225%22/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%22300%22 height=%2252%22 fill=%22url%28%23x%29%22/%3E%3Crect width=%22300%22 height=%2252%22 fill=%22url%28%23y%29%22 style=%22mix-blend-mode:screen%22/%3E%3Crect x=%2213%22 y=%2211%22 width=%22274%22 height=%2230%22 rx=%2215%22 fill=%22%23808000%22 filter=%22url%28%23b%29%22/%3E%3C/svg%3E" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" /><feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="soft" /><feDisplacementMap in="soft" in2="map" scale="50" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+    </div>
+  </section>
+
+  <section class="testers" aria-labelledby="testers-title">
+    <h2 id="testers-title">Now testing Napkiq</h2>
+    <div class="names">
+      <ul>{testers.map((name) => <li>{name}</li>)}</ul>
+      <ul aria-hidden="true">{testers.map((name) => <li>{name}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-side">
+        <h2 id="faq-title">What restaurant owners ask us</h2>
+        <p>Want Napkiq in your restaurant? <a href={earlyAccess}>Request early access</a></p>
+      </div>
+      <div>
+        <div class="faq-list">
+          {faqs.slice(0, shown).map(([question, answer], i) => <details open={i === 0}><summary>{question}</summary><div class="answer"><p>{answer}</p></div></details>)}
+          <div id="faq-more">
+            {faqs.slice(shown).map(([question, answer]) => <details><summary>{question}</summary><div class="answer"><p>{answer}</p></div></details>)}
+          </div>
+        </div>
+        <button type="button" class="faq-button" aria-expanded="false" aria-controls="faq-more">
+          <span>Show more questions</span>
+          <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" /></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>import '../../scripts/home';</script>
+</Site>

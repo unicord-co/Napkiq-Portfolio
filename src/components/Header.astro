@@ -1,0 +1,28 @@
+---
+import { navbar, earlyAccess } from '../data/links';
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
+---
+<header class="site-header">
+  <div class="header-row">
+    <a class="logo" href="/" aria-label="Napkiq home"><img src="/images/logo.png" alt="" width="1024" height="1024" /></a>
+    <nav aria-label="Main">
+      <ul>
+        {navbar.map(([text, links], i) => (
+          <li>
+            <button type="button" aria-expanded="false" aria-controls={`menu-${i}`}>
+              {text}
+              <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" /></svg>
+            </button>
+            <div class="menu" id={`menu-${i}`}>
+              <ul>{links.map(([name, href]) => <li><a href={href || undefined} aria-current={href === path ? 'page' : undefined} aria-disabled={href ? undefined : 'true'} role={href ? undefined : 'link'}>{name}</a></li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="nav-cta" href={earlyAccess} aria-current={path === earlyAccess ? 'page' : undefined}>
+      Get Early Access
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+    </a>
+  </div>
+</header>

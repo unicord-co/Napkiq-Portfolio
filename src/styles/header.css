@@ -1,0 +1,42 @@
+/* Header: a white tab that hangs from the hero's top edge and scrolls away with the page. */
+.site-header { position: relative; z-index: 10; width: fit-content; min-width: min(100% - 48px, 69vw); max-width: calc(100% - 48px); height: var(--nav); margin: 0 auto; padding: 4px 10px 0 14px; background: var(--white); border-radius: 0 0 32px 32px; }
+.site-header:has(+ main > .request) { filter: drop-shadow(0 6px 14px rgb(20 40 70 / .09)); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 100%; }
+.nav-cta { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: var(--white); font-size: .9375rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.nav-cta svg { flex: none; }
+.nav-cta:hover { background: #3a3937; }
+.logo { display: flex; align-items: center; min-height: 44px; width: 128px; }
+/* The logo file has wide empty margins. This crops them without touching the file. */
+.logo img { width: 100%; aspect-ratio: 2.75; object-fit: cover; object-position: 50% 53%; }
+.site-header nav { display: none; }
+@media (min-width: 900px) {
+  :root { --nav: 4.75rem; }
+  .site-header { padding-inline: 20px 11px; }
+  .logo { width: 9.4rem; }
+}
+@media (max-width: 380px) { .logo { width: 112px; } }
+@media (max-width: 480px) {
+  .site-header { padding-inline: 10px 8px; border-radius: 0 0 26px 26px; }
+  .nav-cta { padding-inline: 16px; font-size: .875rem; }
+}
+/* The links need room beside the logo and the button. */
+@media (min-width: 1080px) {
+  .header-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; }
+  .nav-cta { justify-self: end; }
+  .site-header nav { display: block; }
+  .site-header nav > ul { display: flex; gap: clamp(18px, 1.85vw, 40px); }
+  .site-header nav :is(a, button) { display: flex; white-space: nowrap; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 500; letter-spacing: -.01em; text-decoration: none; }
+  .site-header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .site-header nav li { position: relative; }
+  .site-header nav button { gap: 6px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .site-header nav button svg { transition: rotate .25s; }
+  .site-header nav [aria-expanded=true] svg { rotate: 180deg; }
+  /* The empty space at the top keeps the menu open while the pointer moves down to it. */
+  .menu { position: absolute; top: 100%; left: -22px; padding-top: calc((var(--nav) - 44px) / 2 + 6px); visibility: hidden; opacity: 0; translate: 0 -6px; transition: opacity .2s, translate .2s, visibility .2s; }
+  [aria-expanded=true] + .menu { visibility: visible; opacity: 1; translate: 0; }
+  .menu ul { min-width: 12rem; padding: 8px; border-radius: 20px; background: var(--white); box-shadow: 0 10px 30px rgb(20 20 20 / .16); }
+  .site-header .menu a { padding: 0 14px; border-radius: 12px; }
+  .site-header .menu a:not([href]) { cursor: default; }
+  .site-header .menu a:hover { background: var(--paper); text-decoration: none; }
+}
+.menu a[aria-current] { background: var(--paper); }

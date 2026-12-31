@@ -1,0 +1,16 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const points: [string, string][] = [
+  ['Discover places in the app', 'Look through restaurants and find one you’ve never been to.'],
+  ['See what’s free', 'Check which tables are open at the time you want.'],
+  ['Choose by occasion', 'Is it a birthday, a date or a business lunch? Start there, and pick a table that suits it.'],
+];
+---
+<Page
+  title="Discover Restaurants & Cafés | Napkiq"
+  description="Find restaurants and cafés to visit and see which tables are free. Coming with the first version of Napkiq."
+  heading="Find somewhere new to eat."
+  lead="Where to tonight? Look for a place, then see the tables before you go."
+  points={points}
+/>

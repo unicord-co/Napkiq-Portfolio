@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import type { Look } from '../lib/floor';
+import type { Look } from './floor';
 
 export const still = matchMedia('(prefers-reduced-motion: reduce)');
 const secs = (n: number) => (still.matches ? 0 : n);

@@ -1,0 +1,16 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const points: [string, string][] = [
+  ['Table booking', 'Guests book in the app and pick the exact table. The booking shows on your floor straight away.'],
+  ['Live floor', 'One live floor map shows who’s seated, who’s due and what’s free, for every outlet you run.'],
+  ['Billing', 'Every billing screen shows the same open tables, and the bill carries every item, add-on, discount and tax.'],
+];
+---
+<Page
+  title="Restaurant Operating Platform Overview | Napkiq"
+  description="See what Napkiq brings together: table booking, a live floor map and billing for restaurants and cafés in India. In development."
+  heading="One screen for the whole restaurant."
+  lead="Who’s booked, who’s seated and who’s ready to pay, all in one place."
+  points={points}
+/>

@@ -1,4 +1,5 @@
 ---
+import { earlyAccess } from '../data/links';
 interface Props { class?: string }
 ---
-<a class:list={['cta', Astro.props.class]} href="/contact">Request early access</a>
+<a class:list={['cta', Astro.props.class]} href={earlyAccess}>Request early access</a>

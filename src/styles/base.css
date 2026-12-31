@@ -1,0 +1,49 @@
+/* Palette from the logo: ink #1e1e1e, red #d64238, paper #efeeeb.
+   Red is slightly deeper behind white text so it passes WCAG AA (about 5.1:1).
+   Red is kept for the form button and error messages. */
+:root {
+  --ink: #1e1e1e;
+  --soft: #5b5853;
+  --line: #d9d6d0;
+  --paper: #efeeeb;
+  --white: #fff;
+  --red: #c93a30;
+  --red-text: #b02c23;
+  --edge: clamp(20px, 4vw, 120px);
+  --nav: 70px;   /* height of the header tab */
+  --rim: 11px;   /* white edge around the hero */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Type and spacing grow with the screen, so wide monitors are used in full. */
+html { font-size: clamp(100%, .5rem + .55vw, 150%); scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.55 'Manrope Variable', system-ui, sans-serif; letter-spacing: -.01em; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2 { font-weight: 500; letter-spacing: -.045em; text-wrap: balance; }
+h1 { font-size: 16.5vw; line-height: 1.08; }
+h2 { font-size: clamp(2rem, 4vw, 5.2rem); line-height: 1.1; max-width: 17ch; }
+h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
+
+.wrap { width: 100%; padding-inline: var(--edge); }
+.lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.45; max-width: 34ch; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 20; background: var(--ink); color: var(--white); padding: 12px 18px; }
+.skip:focus { top: 8px; }
+
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 5px 28px; border: 0; border-radius: 6px; background: var(--red); color: var(--white); font-size: 1.0625rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.cta:hover { background: #a92d24; }
+@media (min-width: 640px) {
+  h1 { font-size: 13vw; }
+}
+@media (min-width: 900px) {
+  h1 { font-size: min(6.9vw, 13svh); }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

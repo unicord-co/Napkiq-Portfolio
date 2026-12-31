@@ -1,0 +1,18 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const points: [string, string][] = [
+  ['See every table without walking the room', 'Who’s seated? Who’s due? What’s free? One live floor map answers for every outlet you run.'],
+  ['Spot a double booking before the guests do', 'When one party is still seated and the next is due, you get an alert nobody can ignore. Move the new party, ask them to wait, or give the first more time. Your team always makes the call.'],
+  ['Decide how late is too late', 'Ten minutes? Thirty? Set the wait and any late charge once. Napkiq then applies the same rule every night, whoever’s on shift.'],
+  ['Hand over a complete GST bill', 'Your logo, GSTIN and FSSAI number are on it, with every item, add-on, discount and tax.'],
+  ['See every outlet’s floor', 'Switch between outlets and see each floor as it is right now. Does a franchise owner run one of them? They’ll see that one and nothing else.'],
+];
+---
+<Page
+  title="For Restaurants: Table Booking & Live Floor | Napkiq"
+  description="Table booking, a live floor map and billing for restaurants in India, with one or many outlets. In development."
+  heading="For restaurants with a full floor."
+  lead="Know every table, every booking and every bill without walking the room."
+  points={points}
+/>

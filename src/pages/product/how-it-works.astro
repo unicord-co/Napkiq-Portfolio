@@ -1,0 +1,19 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const points: [string, string][] = [
+  ['2:00 pm: Meera taps table 4.', 'She wants dinner for four at 8. She sees what’s free and picks the table she likes. While she books, nobody else can take it.'],
+  ['2:01 pm: You already know she’s coming.', 'Table 4 has her name on it. You didn’t answer a call, scroll through a chat or open a register.'],
+  ['8:00 pm: She walks in. You tap once.', 'You can see her name, her party of four and that it’s their anniversary. Seat her, and table 4 changes on everyone’s screen.'],
+  ['8:12 pm: The kitchen starts cooking.', 'The ticket says table 4, so nobody has to ask where the paneer tikka goes. The kitchen marks each dish when it’s ready.'],
+  ['9:30 pm: Farhan arrives. Meera’s still on dessert.', 'They both have table 4. Napkiq warns you before anyone is seated twice, and you decide: move Farhan’s party, ask them to wait, or give Meera more time.'],
+  ['9:40 pm: The bill is ready before she asks.', 'Both rounds of food are on it, dessert included. Meera pays, Farhan’s party sits down, and table 4 goes again.'],
+];
+---
+<Page
+  title="How Napkiq Works: One Table, One Night | Napkiq"
+  description="Follow table 4 through a Saturday night, from booking to bill, and see how Napkiq is meant to work."
+  heading="Follow table 4 through one Saturday."
+  lead="Your guests book in the app. Your team runs the floor in the console. Both always show the same thing. The guests here are made up."
+  points={points}
+/>

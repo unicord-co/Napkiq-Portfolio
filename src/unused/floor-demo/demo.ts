@@ -1,4 +1,4 @@
-import { tables as seed, states, describe, type Table, type State } from '../lib/floor';
+import { tables as seed, states, describe, type Table, type State } from './floor';
 import { setTable, tableIn, still } from './plan';
 
 const el = (id: string) => document.getElementById(id)!;

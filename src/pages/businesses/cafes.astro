@@ -1,0 +1,18 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const points: [string, string][] = [
+  ['Know what’s free', '“Any table free?” One look at the floor map answers it.'],
+  ['Bill from any counter', 'Every billing screen shows the same open tables, so nobody queues for the one computer that has the bill.'],
+  ['Check guests in with one tap', 'Did they order ahead? The kitchen ticket goes out at the same moment.'],
+  ['Hand over a complete GST bill', 'Your logo, GSTIN and FSSAI number are on it, with every item, add-on, discount and tax.'],
+  ['See every outlet’s floor', 'Switch between outlets and see each floor as it is right now. Does a franchise owner run one of them? They’ll see that one and nothing else.'],
+];
+---
+<Page
+  title="For Cafés: Tables & Billing | Napkiq"
+  description="See which tables are free and bill from any counter. Napkiq is being built for cafés in India."
+  heading="For cafés where tables turn all day."
+  lead="See what’s free, seat the next guest and bill from any counter."
+  points={points}
+/>

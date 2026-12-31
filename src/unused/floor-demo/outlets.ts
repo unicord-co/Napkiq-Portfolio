@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { outlets, states, tally, layout, FRANCHISE } from '../lib/floor';
+import { outlets, states, tally, layout, FRANCHISE } from './floor';
 import { setTable, tableIn, still } from './plan';
 
 const root = document.querySelector<HTMLElement>('#outlets')!;
