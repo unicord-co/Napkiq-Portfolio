@@ -1,5 +1,90 @@
 ---
-import Page from '../../layouts/Page.astro';
+import Site from '../../layouts/Site.astro';
+import Cta from '../../components/Cta.astro';
+
+// Each step has its own line on the example slip, and the state the table is in by then.
+const chapters = [
+  { name: 'Before you open', steps: [
+    { title: 'Add your tables.', text: 'Name your areas, such as AC, Non-AC or Outdoor. Then add each table and its seats. You can keep big tables for big groups.', line: ['AC area', '4 seats'], state: 'Available' },
+    { title: 'Set your own rules.', text: 'Choose a booking fee for each occasion. Decide how long you’ll wait for late guests, and what being late costs.', line: ['Birthday fee', 'Set by you'], state: 'Available' },
+  ] },
+  { name: 'A guest books', steps: [
+    { title: 'They pick a table.', text: 'They choose the day, time, number of guests and occasion. Napkiq suggests the best table, and they can pick another.', line: ['Riya, Sat 8 pm', '4 guests'], state: 'Held' },
+    { title: 'They pay the booking fee.', text: 'Nobody else can take the table while they pay. If they don’t finish, it opens up again.', line: ['Booking fee', 'Paid'], state: 'Reserved' },
+    { title: 'They can order food early.', text: 'It’s optional, and they pay for it separately.', line: ['2 paneer tikka', 'Ordered early'], state: 'Reserved' },
+  ] },
+  { name: 'During service', steps: [
+    { title: 'They arrive.', text: 'Your team checks them in with one tap. Food they ordered early goes straight to the kitchen.', line: ['Checked in', '8:02 pm'], state: 'Occupied' },
+    { title: 'They order more.', text: 'Your team adds dishes with short codes. The kitchen and every billing screen see the same order.', line: ['4 butter naan', 'Added'], state: 'Occupied' },
+    { title: 'They pay, and the table is free.', text: 'The bill has your logo, GSTIN and taxes on it. Settle it by cash or UPI, and the table opens for the next party.', line: ['Bill', 'Paid by UPI'], state: 'Available' },
+  ] },
+];
+const steps = chapters.flatMap((chapter) => chapter.steps);
+const firstStep = (index: number) => 1 + chapters.slice(0, index).reduce((sum, chapter) => sum + chapter.steps.length, 0);
+
+const problems = [
+  ['The guest is late', 'The table is marked Late. Once your waiting time is over, your team gets an alert. They can take the late charge and seat the guest, or mark a no-show and free the table.'],
+  ['The last party is still there', 'Your team gets an alert nobody can ignore. They choose whether to move the booking, ask the guest to wait or give the table more time.'],
+  ['The guest cancels', 'They see their refund before they confirm. The earlier they cancel, the more they get back. In the last hour, there’s no refund.'],
+  ['A table can’t be used', 'Your team blocks it for cleaning, repairs or a VIP, so nobody can book it.'],
+];
 ---
-<Page title="How It Works">
-</Page>
+<Site
+  title="How Napkiq Works: From Booking to Bill | Napkiq"
+  description="Follow one restaurant booking through Napkiq, from setting up your tables to the paid bill. Napkiq is in development for restaurants in India."
+>
+  <div class="page overview how">
+    <section class="wrap ov-top" aria-labelledby="page-title">
+      <h1 id="page-title">Follow one table through the night.</h1>
+      <div>
+        <p class="lead">You set up your tables once. Here’s what happens from the first booking to the paid bill.</p>
+        <p class="ov-note">We’re still building it. This is our plan for the first version, and it may change.</p>
+      </div>
+    </section>
+
+    <div class="wrap how-steps">
+      <div>
+        {chapters.map((chapter, index) => (
+          <section aria-labelledby={`chapter-${index}`}>
+            <h2 id={`chapter-${index}`}>{chapter.name}</h2>
+            <ol start={firstStep(index)}>
+              {chapter.steps.map((step, i) => (
+                <li class="step" data-state={step.state}>
+                  <span class="step-no" aria-hidden="true">{firstStep(index) + i}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                    <p class="step-line" aria-hidden="true"><span>{step.line[0]}</span><b>{step.line[1]}</b></p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+
+      <!-- A picture of the steps, so screen readers skip it. Without scripts it's simply filled in. -->
+      <div class="slip" aria-hidden="true">
+        <div class="slip-top"><span>Table 4</span><b data-state="Available">Available</b></div>
+        <ul>
+          {steps.map((step) => <li><span>{step.line[0]}</span><b>{step.line[1]}</b></li>)}
+        </ul>
+        <i class="slip-dot"></i>
+        <p>A made-up booking, as an example.</p>
+      </div>
+    </div>
+
+    <section class="ov-panel how-problems" aria-labelledby="problems-title">
+      <h2 id="problems-title">When the night doesn’t go to plan</h2>
+      <dl>
+        {problems.map(([what, then]) => <div><dt>{what}</dt><dd>{then}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="wrap ov-end" aria-labelledby="end-title">
+      <h2 id="end-title">Want this in your restaurant?</h2>
+      <Cta />
+    </section>
+  </div>
+  <script>import '../../scripts/how';</script>
+</Site>

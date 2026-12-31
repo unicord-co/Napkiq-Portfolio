@@ -1,0 +1,42 @@
+/* How It Works page. The top, panel and ending come from overview.css. */
+.how-steps section + section { margin-top: clamp(56px, 6vw, 112px); }
+.how-steps h2 { font-size: clamp(1.5rem, 2.2vw, 2.6rem); margin-bottom: clamp(16px, 2vw, 32px); }
+.step { display: grid; grid-template-columns: 2.4rem 1fr; padding-block: clamp(24px, 2.6vw, 48px); border-top: 1px solid var(--line); }
+.step-no { padding-top: .35em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.step h3 { font-size: clamp(1.6rem, 3vw, 3.6rem); line-height: 1.12; font-weight: 500; letter-spacing: -.045em; text-wrap: balance; }
+.step p { margin-top: 14px; max-width: 42ch; color: var(--soft); }
+
+/* Phones have no slip, so each step carries its own line of it */
+.step .step-line { display: flex; justify-content: space-between; gap: 16px; max-width: 26rem; margin-top: 20px; padding: 13px 20px; border-radius: 14px; background: var(--ink); color: var(--paper); line-height: 1.35; }
+.step-line b, .slip li b { font-weight: 600; text-align: right; }
+
+.slip { display: none; }
+
+.how-problems dl { display: grid; margin-top: clamp(28px, 4vw, 72px); }
+.how-problems dl > div { padding-block: 22px; border-top: 1px solid var(--line); }
+.how-problems dt { font-size: clamp(1.25rem, 1.9vw, 2.1rem); line-height: 1.2; font-weight: 500; letter-spacing: -.035em; }
+.how-problems dd { margin-top: 10px; max-width: 46ch; color: var(--soft); }
+
+@media (min-width: 900px) {
+  .how-problems dl { grid-template-columns: 1fr 1fr; column-gap: clamp(40px, 6vw, 160px); }
+  .how-problems dl > div { padding-block: clamp(24px, 2.4vw, 44px); }
+}
+
+/* Wide and tall enough: one slip stays beside the steps and fills in */
+@media (min-width: 900px) and (min-height: 600px) {
+  .how-steps { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(40px, 6vw, 160px); align-items: start; }
+  .step { padding-block: clamp(40px, 9svh, 110px); }
+  .step .step-line { display: none; }
+  .slip { --in: clamp(28px, 2.6vw, 56px); display: block; position: sticky; top: max(24px, 11svh); padding: clamp(22px, 3.6svh, 44px) var(--in); border-radius: 36px; background: var(--ink); color: var(--paper); line-height: 1.35; }
+  .slip-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: clamp(14px, 2.6svh, 32px); }
+  .slip-top span { font-size: clamp(1.6rem, 2.4vw, 3rem); font-weight: 500; letter-spacing: -.045em; }
+  .slip-top b { padding: 6px 16px; border: 1.5px solid var(--paper); border-radius: 99px; font-weight: 700; transition: background-color .3s, color .3s; }
+  .slip-top [data-state=Held] { border-style: dashed; }
+  .slip-top [data-state=Reserved] { background: rgb(239 238 235 / .2); }
+  .slip-top [data-state=Occupied] { background: var(--paper); color: var(--ink); }
+  .slip li { display: flex; justify-content: space-between; gap: 16px; padding-block: clamp(9px, 1.75svh, 22px); border-top: 1px solid rgb(239 238 235 / .22); font-size: clamp(1rem, 1.2vw, 1.3rem); }
+  .slip li > * { transition: opacity .35s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .slip li.blank > * { opacity: 0; transform: translateY(8px); }
+  .slip-dot { position: absolute; top: -6px; left: calc(var(--in) / 2 - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--red); visibility: hidden; }
+  .slip > p { padding-top: clamp(12px, 2svh, 24px); border-top: 1px solid rgb(239 238 235 / .22); font-size: .9375rem; color: rgb(239 238 235 / .75); }
+}
