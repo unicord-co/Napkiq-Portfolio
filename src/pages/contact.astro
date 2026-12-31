@@ -6,7 +6,7 @@ import Social from '../components/Social.astro';
 const endpoint = import.meta.env.PUBLIC_EARLY_ACCESS_URL ?? '';
 if (!endpoint) console.warn('\n[early access] PUBLIC_EARLY_ACCESS_URL is not set. The form will not send anything.\n');
 
-const kinds = ['Restaurant', 'Café', 'Cloud kitchen', 'QSR', 'Something else'];
+const kinds = ['Restaurant', 'Café', 'Bar or club', 'Cloud kitchen', 'QSR', 'Something else'];
 const outlets = ['1', '2 to 5', '6 to 10', 'More than 10'];
 ---
 <Site
