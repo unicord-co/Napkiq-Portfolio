@@ -1,6 +1,6 @@
 /* Header: an off-white tab that hangs from the hero's top edge and scrolls away with the page. */
 .site-header { position: relative; z-index: 10; width: fit-content; min-width: min(100% - 48px, 69vw); max-width: calc(100% - 48px); height: var(--nav); margin: 0 auto; padding: 4px 10px 0 14px; background: var(--paper); border-radius: 0 0 32px 32px; }
-.site-header:has(+ main > :is(.request, .page)) { filter: drop-shadow(0 6px 14px rgb(30 30 30 / .1)); }
+.site-header:has(+ main > .page) { filter: drop-shadow(0 6px 14px rgb(30 30 30 / .1)); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 100%; }
 .nav-cta { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: .9375rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; text-decoration: none; white-space: nowrap; }
 .nav-cta svg { flex: none; }
