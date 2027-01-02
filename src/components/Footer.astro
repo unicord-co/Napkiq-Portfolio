@@ -3,9 +3,11 @@ import Social from './Social.astro';
 import { footer, legal, unicord } from '../data/links';
 ---
 <footer>
+  <!-- The stretchy edge and its red ball, run by footer.ts. Decoration only. -->
+  <div class="edge" aria-hidden="true"><canvas></canvas><div class="edge-ball"></div></div>
   <div class="wrap footer-main">
     <div class="footer-brand">
-      <a class="footer-logo" href="/" aria-label="Napkiq home"><img src="/images/brand/logo-circle.png" alt="" width="1024" height="1024" /></a>
+      <a class="footer-logo" href="/" aria-label="Napkiq home"><img src="/images/brand/logo-circle.png" alt="" width="1024" height="1024" /><span class="logo-dot"></span></a>
       <p>Table booking, floor and billing for restaurants in India. Still being built, not on sale yet.</p>
       <Social />
     </div>
@@ -24,3 +26,4 @@ import { footer, legal, unicord } from '../data/links';
     <p class="powered">Powered by {unicord ? <a href={unicord} target="_blank" rel="noopener">UniCord</a> : 'UniCord'}</p>
   </div>
 </footer>
+<script>import '../scripts/footer';</script>

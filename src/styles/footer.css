@@ -1,15 +1,24 @@
 /* Footer. Same ink as the round logo, so the logo sits in it cleanly. */
-footer { background: var(--ink); color: var(--paper); overflow: hidden; }
+footer { background: var(--ink); color: var(--paper); overflow-x: clip; }
+/* The stretchy edge. --flat is how far down the line sits. Until the script runs, it's a plain straight edge. */
+.edge { --flat: .56; position: relative; z-index: 1; height: clamp(150px, 13vw, 250px); background: linear-gradient(var(--paper) calc(var(--flat) * 100%), var(--ink) 0); }
+.edge.live { background: var(--paper); }
+.edge canvas { display: block; width: 100%; height: 100%; }
+.edge-ball { position: absolute; top: 0; left: 0; width: clamp(48px, 4.6vw, 92px); aspect-ratio: 1; border-radius: 50%; background: var(--red); opacity: 0; cursor: grab; touch-action: manipulation; user-select: none; }
+.edge-ball:active { cursor: grabbing; }
 footer :focus-visible { outline-color: var(--paper); }
-.footer-main { display: grid; gap: 44px; padding-block: clamp(56px, 6vw, 110px); }
+.footer-main { display: grid; gap: 44px; padding-block: clamp(20px, 2vw, 40px) clamp(56px, 6vw, 110px); }
 .footer-brand { display: grid; justify-items: start; gap: 14px; }
-.footer-logo { display: block; }
+.footer-logo { display: block; position: relative; width: clamp(110px, 10vw, 200px); margin-left: clamp(-20px, -1vw, -11px); }
+/* Sits over the red dot in the logo picture, and covers it while the dot is out playing on the edge. */
+.logo-dot { position: absolute; left: 73.14%; top: 32.93%; width: 5.86%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); opacity: 0; transition: opacity .5s .2s; }
+.logo-dot.gone { opacity: 1; transition: none; }
 .social { display: flex; gap: 8px; margin-left: -11px; }
 .social :is(a, span) { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
 .social a { transition: background-color .2s; }
 .social a:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
 /* Trims the empty edge around the wordmark. The file itself is unchanged. */
-.footer-brand img { flex: none; width: clamp(110px, 10vw, 200px); aspect-ratio: 1.9; object-fit: cover; margin-left: clamp(-20px, -1vw, -11px); }
+.footer-brand img { width: 100%; aspect-ratio: 1.9; object-fit: cover; }
 .footer-brand p { max-width: 26ch; color: rgb(239 238 235 / .78); }
 footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 footer nav h2 { font-size: 1rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: rgb(239 238 235 / .65); margin-bottom: 6px; }
