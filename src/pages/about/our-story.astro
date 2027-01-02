@@ -1,5 +1,111 @@
 ---
-import Page from '../../layouts/Page.astro';
+import Site from '../../layouts/Site.astro';
+import Cta from '../../components/Cta.astro';
+import { unicord } from '../../data/links';
+
+// Three small drawings. The red dot is the owner, and a lit outlet is one they can see.
+const frames = [
+  { rooms: [[0, true]], title: 'One outlet', text: 'You’re there, so you see everything.' },
+  { rooms: [[0, true], [160, false]], title: 'Two outlets', text: 'You see one. The other runs on phone calls and memory.' },
+  { rooms: [[0, true], [160, true]], title: 'Two outlets with Napkiq', text: 'You’ll see both, wherever you are.' },
+] as { rooms: [number, boolean][]; title: string; text: string }[];
+const tables = [18, 88].flatMap((x) => [22, 83, 144].map((y) => [x, y]));
 ---
-<Page title="Our Story">
-</Page>
+<Site
+  title="Our Story: Why We’re Building Napkiq | Napkiq"
+  description="Running one restaurant is hard. Running two means you can’t be in both. Here’s why UniCord is building Napkiq for small food businesses in India."
+>
+  <div class="page overview story">
+    <section class="wrap ov-top" aria-labelledby="page-title">
+      <h1 id="page-title">It starts with the second outlet.</h1>
+      <p class="lead">You can run one restaurant by being there. When you open another, you can’t be in both.</p>
+    </section>
+
+    <section class="ov-panel outlets" aria-label="Why the second outlet is harder">
+      <ol>
+        {frames.map(({ rooms, title, text }) => (
+          <li>
+            <svg viewBox="0 0 300 200" aria-hidden="true">
+              {rooms.map(([x, lit]) => (
+                <g transform={`translate(${x} 0)`}>
+                  {['dark', 'lit'].map((look) => (
+                    <g class={look} opacity={look === 'lit' && !lit ? 0 : 1}>
+                      <rect class="room" x="1" y="1" width="138" height="198" rx="22" />
+                      {tables.map(([tx, ty]) => <rect class="table" x={tx} y={ty} width="34" height="34" rx="9" />)}
+                    </g>
+                  ))}
+                </g>
+              ))}
+              <circle class="owner" cx={rooms[0][0] + 70} cy="130" r="10" />
+            </svg>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="wrap between" aria-labelledby="between-title">
+      <h2 id="between-title">Something is missing in the middle.</h2>
+      <div>
+        <p>A notebook and WhatsApp are easy to start with. But two guests can end up with the same table, and nobody can see the whole floor.</p>
+        <p>The big restaurant systems can do a lot more. But they’re made for large chains, and priced for them too.</p>
+        <p class="between-us">So we’re building the one in between.</p>
+      </div>
+    </section>
+
+    <section class="wrap spark" aria-labelledby="spark-title">
+      <!-- story.ts turns this section sideways. Without it, the story simply reads downwards. -->
+      <div class="track">
+        <h2 id="spark-title">It began with one conversation.</h2>
+        <blockquote>
+          <p class="beat">I was talking to a restaurant owner, and an idea sparked.</p>
+          <p class="beat">So I started building. Every night, for a week.</p>
+          <p class="beat">By the end of that week, I had a demo.</p>
+          <p class="beat wide">Then came the hard part.</p>
+          <div class="detail">
+            <p>A demo is one thing. A real restaurant on a Saturday night is another. Two guests want the same table. One party is late, and another won’t leave. Someone cancels at the last minute.</p>
+            <p>We’ve spent months working through problems like these. New ideas came in, and some days went better than others. There were so many ups and downs.</p>
+            <p>I’m not doing it alone. <b>Prathamesh Patil</b> is my <span class="whole">co-founder</span>, and we’re building Napkiq together.</p>
+          </div>
+          <p class="beat wide">Today, five restaurants are testing it in their outlets.</p>
+          <div class="detail">
+            <p>It isn’t finished yet. We’re building it so you can open your second outlet without losing sight of your first.</p>
+            <p class="signed"><b>Aniket Prasad</b>, founder of Napkiq</p>
+          </div>
+        </blockquote>
+        <!-- The road under the story. Its last five dots are the five restaurants. -->
+        <svg class="road" aria-hidden="true">
+          <clipPath id="travelled"><rect height="100%" /></clipPath>
+          <path class="ahead" /><path class="behind" clip-path="url(#travelled)" />
+          {Array.from({ length: 5 }, () => <circle r="9" />)}
+        </svg>
+      </div>
+      <i class="rider" aria-hidden="true"></i>
+    </section>
+
+    <section class="wrap so-far" aria-labelledby="so-far-title">
+      <h2 id="so-far-title">The story so far</h2>
+      <dl>
+        <div>
+          <dt>April 2026</dt>
+          <dd><a href={unicord}>UniCord</a>, the company behind Napkiq, builds a digital menu for a restaurant. Guests open it with a QR code.</dd>
+        </div>
+        <div>
+          <dt>Today</dt>
+          <dd>Napkiq is being built, and tested in real outlets.</dd>
+        </div>
+        <div>
+          <dt>Next</dt>
+          <dd>We finish the first version: bookings, the floor and bills in one place.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap ov-end" aria-labelledby="end-title">
+      <h2 id="end-title">Running more than one outlet?</h2>
+      <Cta />
+    </section>
+  </div>
+  <script>import '../../scripts/story';</script>
+</Site>
