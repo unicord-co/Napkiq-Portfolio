@@ -1,5 +1,64 @@
 ---
-import Page from '../../layouts/Page.astro';
+import Site from '../../layouts/Site.astro';
+import Cta from '../../components/Cta.astro';
+
+// In the order they step forward. Each photo is a cutout, 900 by 815, in public/images/team.
+// Their places around the table are set in scripts/team.ts.
+const team = [
+  { name: 'Aniket Prasad', role: 'Founder', text: 'Had the idea for Napkiq while talking to a restaurant owner. Decides where it goes next.', photo: 'aniket-prasad' },
+  { name: 'Prathamesh Patil', role: 'Co-founder', text: 'Leads the technology, and how Napkiq is built.', photo: 'prathamesh-patil' },
+  { name: 'Harsh Gharat', role: 'QA & DA Intern', text: 'Tests Napkiq before it reaches you, and turns what we learn into clear answers.', photo: 'harsh-gharat' },
+];
 ---
-<Page title="Team">
-</Page>
+<Site
+  title="Team: The People Building Napkiq | Napkiq"
+  description="Meet the small team building Napkiq for small restaurants in India: Aniket Prasad, Prathamesh Patil and Harsh Gharat."
+>
+  <div class="page team">
+    <div class="stage">
+      <h1><span>Three people.</span> <span>One table.</span></h1>
+      <p class="hello">We’re a small team, building Napkiq for small restaurants.</p>
+
+      <!-- Giant names that roll past behind each person, and the dot that changes the colour between them -->
+      <div class="behind" aria-hidden="true">
+        {team.map(({ name }) => <><p class="giant">{name}</p><i class="dot"></i></>)}
+      </div>
+
+      <ul class="cast">
+        {team.map(({ name, role, text, photo }) => (
+          <li>
+            <div class="cut"><img src={`/images/team/${photo}-cut.webp`} alt={`Portrait of ${name}`} width="900" height="815" /></div>
+            <div class="info">
+              <div><h2>{name}</h2><p class="role">{role}</p></div>
+              <p class="does">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="cut you" aria-hidden="true">
+        <svg viewBox="0 0 900 815"><path d="M62 840C70 640 90 560 190 520L370 455V400C300 350 280 270 290 180 305 60 380 20 450 20S595 60 610 180C620 270 600 350 530 400V455L710 520C810 560 830 640 838 840" /></svg>
+        <span>You</span>
+      </div>
+      <i class="table" aria-hidden="true"></i>
+
+      <section class="end" aria-labelledby="end-title">
+        <h2 id="end-title">One seat is still free.</h2>
+        <div>
+          <p>It’s for you, if you run a restaurant and want to help us get this right.</p>
+          <Cta />
+        </div>
+        <p class="thanks">Thanks to <b>Amit Mishra</b>, former <span class="whole">co-founder</span>, for his early work on Napkiq.</p>
+      </section>
+    </div>
+  </div>
+  <script is:inline>
+    // Sets up the moving version before the first paint. If team.ts never loads, go back to the plain page.
+    if (matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 500px)').matches) {
+      const team = document.querySelector('.team');
+      team.classList.add('play');
+      setTimeout(() => team.classList.contains('ready') || team.classList.remove('play'), 5000);
+    }
+  </script>
+  <script>import '../../scripts/team';</script>
+</Site>
