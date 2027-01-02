@@ -1,0 +1,53 @@
+/* Vision & Mission page. The top and ending come from overview.css. */
+.overview.vision .ov-top h1 { max-width: 15ch; }
+.mission { margin-top: .9em; color: var(--soft); }
+
+/* The zoom. Reading downwards it's a list beside a picture; vision.ts turns it into one screen that zooms out. */
+.zoom { display: grid; gap: 40px; padding: 0 var(--rim); }
+.zoom-text { padding-inline: calc(var(--edge) - var(--rim)); }
+.zoom li { padding-block: 22px; border-top: 1px solid var(--line); }
+.zoom ol { margin-top: 32px; }
+.zoom h3 { font-size: clamp(1.6rem, 3vw, 3.6rem); line-height: 1.1; font-weight: 500; letter-spacing: -.045em; text-wrap: balance; }
+.zoom li p { margin-top: 12px; max-width: 34ch; font-size: clamp(1.0625rem, 1.3vw, 1.5rem); line-height: 1.45; color: var(--soft); }
+.zoom-view { height: 70svh; padding: 12px; border-radius: 26px; background: var(--ink); }
+.zoom-view svg { display: block; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; }
+.outlet rect { fill: rgb(239 238 235 / .07); transition: fill .6s; }
+.outlet path { fill: rgb(239 238 235 / .12); transition: fill .6s; }
+.outlet.lit rect { fill: var(--paper); }
+.outlet.lit path { fill: #cdccc9; }
+.here, .dot-end, .guest { fill: var(--red); }
+/* Guests take their seats once the lights are on */
+.guest { scale: 0; transform-box: fill-box; transform-origin: center; transition: scale .2s; }
+.lit .guest { scale: 1; transition: scale .5s calc(.25s + var(--wait)) cubic-bezier(.3, 1.9, .5, 1); }
+
+.zooming { height: 100svh; grid-template-rows: 1fr auto; gap: 0; padding-block: var(--rim); }
+.zooming .zoom-view { order: -1; height: auto; min-height: 0; }
+.zooming .zoom-text { padding-block: 22px 14px; }
+/* The list says the same as the heading here, so the heading is kept for screen readers only */
+.zooming h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.zooming ol { display: grid; margin-top: 0; }
+.zooming li { grid-area: 1 / 1; padding: 0; border: 0; }
+.zooming h3 { font-size: clamp(2.3rem, 5.2vw, 7.4rem); line-height: 1.04; }
+
+.beliefs { display: grid; gap: 28px; }
+.beliefs ul { display: grid; gap: 44px; }
+.beliefs svg { display: block; width: 100%; height: auto; margin-bottom: 22px; border-radius: 26px; background: var(--ink); }
+.beliefs .red { fill: var(--red); }
+.beliefs :is(.white, .plank, .kept) { fill: var(--paper); }
+.beliefs :is(.seat, .foot) { fill: rgb(239 238 235 / .2); }
+.beliefs .bit:not(.kept) { fill: var(--paper); opacity: .12; }
+.beliefs .ring { fill: none; stroke: var(--red); stroke-width: 3; opacity: 0; }
+.beliefs h3 { font-size: clamp(1.25rem, 1.9vw, 2.1rem); line-height: 1.2; font-weight: 500; letter-spacing: -.035em; }
+.beliefs p { margin-top: 10px; max-width: 34ch; color: var(--soft); }
+
+@media (min-width: 900px) {
+  .zoom { grid-template-columns: 5fr 7fr; gap: 0; align-items: start; }
+  .zoom-view { position: sticky; top: 7svh; height: 86svh; border-radius: 36px; }
+  .zoom-view svg { border-radius: 24px; }
+  .zooming { grid-template-rows: 1fr; align-items: stretch; }
+  .zooming .zoom-view { order: 0; position: static; }
+  .zooming .zoom-text { display: grid; align-items: center; padding-block: 0; }
+  .zooming li { align-self: center; }
+  .zooming li p { margin-top: 22px; }
+  .beliefs ul { grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.4vw, 56px); margin-top: clamp(8px, 2vw, 40px); }
+}

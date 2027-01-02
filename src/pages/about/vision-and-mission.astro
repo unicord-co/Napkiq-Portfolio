@@ -1,5 +1,95 @@
 ---
-import Page from '../../layouts/Page.astro';
+import Site from '../../layouts/Site.astro';
+import Cta from '../../components/Cta.astro';
+
+// The picture zooms out one step for each of these.
+const steps = [
+  ['One table', 'A guest books it, sits down, eats and pays. All of it has to work, every time.'],
+  ['One floor', 'Your team will see every table at once. Nobody has to keep it in their head.'],
+  ['All your outlets', 'You’ll see each one, wherever you are.'],
+  ['Every small restaurant', 'In big cities and small towns, with tools as good as any big chain’s. That’s the vision.'],
+  ['One red dot', 'Look at the “i” in our logo. For us, that dot is the first table.'],
+];
+const beliefs = [
+  ['Your team decides', 'When two parties need the same table, Napkiq will warn you. It won’t choose for you.'],
+  ['Fair to both sides', 'Guests will see their refund before they cancel. You’ll set the charge for turning up late.'],
+  ['Only what you need', 'We’re building for a few outlets, not for a chain of hundreds.'],
+];
+// A town of outlets, seven by seven. vision.ts starts on a table in the middle one.
+const town = Array.from({ length: 49 }, (_, i) => [i % 7, Math.floor(i / 7)]);
+// In the logo file the dot is 30 wide from its middle, at 748 across and 416 down. Here it has to cover the whole town.
+const dotScale = 1100 / 30;
+// Two or three guests in each outlet, spread so no two neighbours look the same. The middle one leaves its first table free.
+const guests = (x: number, y: number) => [0, 1, 2].slice(0, 2 + ((x + y) % 2)).map((n) => (x * 5 + y * 3 + n * 2 + (x === 3 && y === 3 ? 1 : 0)) % 6)
+  .filter((seat) => !(x === 3 && y === 3 && seat === 4)).map((seat) => [seat < 3 ? 35 : 105, [39, 100, 161][seat % 3]]);
+const tables = [18, 88].flatMap((x) => [22, 83, 144].map((y) => `M${x + 9} ${y}h16a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9h-16a9 9 0 0 1-9-9v-16a9 9 0 0 1 9-9z`)).join('');
 ---
-<Page title="Vision & Mission">
-</Page>
+<Site
+  title="Vision & Mission: Better Tools for Small Restaurants | Napkiq"
+  description="Small restaurants should run as well as big chains. That’s Napkiq’s vision. Our mission is to put bookings, the floor and bills in one simple place."
+>
+  <div class="page overview vision">
+    <section class="wrap ov-top" aria-labelledby="page-title">
+      <h1 id="page-title">Small restaurants should run as well as big chains.</h1>
+      <div>
+        <p class="lead">That’s our vision.</p>
+        <p class="lead mission">Our mission is to put bookings, the floor and bills in one simple place, for owners with more than one outlet.</p>
+      </div>
+    </section>
+
+    <section class="zoom" aria-labelledby="zoom-title">
+      <div class="zoom-text">
+        <h2 id="zoom-title">We start with one table.</h2>
+        <ol>
+          {steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+        </ol>
+      </div>
+      <div class="zoom-view" aria-hidden="true">
+        <svg viewBox="0 0 1190 1652" preserveAspectRatio="xMidYMid slice">
+          <!-- The last step: the town shrinks into the dot of the logo. Dot and logo line up because both use the logo file's own measurements. -->
+          <g class="world">
+          <image class="logo-end" href="/images/brand/logo-circle.png" x={595 - 748 * dotScale} y={826 - 416 * dotScale} width={1024 * dotScale} height={1024 * dotScale} style="display:none" />
+          <circle class="dot-end" cx="595" cy="826" r={30 * dotScale} style="display:none" />
+          <g class="town">
+            {town.map(([x, y]) => (
+              <g class="outlet lit" data-x={x} data-y={y} transform={`translate(${x * 170 + 15} ${y * 236 + 18})`}>
+                <rect width="140" height="200" rx="22" /><path d={tables} />
+                {guests(x, y).map(([cx, cy], i) => <circle class="guest" cx={cx} cy={cy} r="8" style={`--wait:${i * 0.18}s`} />)}
+              </g>
+            ))}
+            <circle class="here" cx="630" cy="826" r="10" />
+          </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="wrap beliefs" aria-labelledby="beliefs-title">
+      <h2 id="beliefs-title">What guides us</h2>
+      <ul>
+        {beliefs.map(([title, text], i) => (
+          <li>
+            <svg viewBox="0 0 300 190" aria-hidden="true">
+              {i === 0 && <>
+                <rect class="seat" x="48" y="59" width="72" height="72" rx="19" /><rect class="seat" x="180" y="59" width="72" height="72" rx="19" />
+                <circle class="ring" cx="84" cy="95" r="36" /><circle class="red" cx="84" cy="95" r="15" /><circle class="red second" cx="216" cy="95" r="15" />
+              </>}
+              {i === 1 && <>
+                <path class="foot" d="M150 96l24 44h-48z" />
+                <g class="beam"><rect class="plank" x="40" y="89" width="220" height="7" rx="3.5" /><circle class="red" cx="66" cy="70" r="18" /><circle class="white" cx="234" cy="70" r="18" /></g>
+              </>}
+              {i === 2 && Array.from({ length: 18 }, (_, n) => <rect class:list={['bit', { kept: n > 7 && n < 11 }]} x={30 + (n % 6) * 42} y={32 + Math.floor(n / 6) * 44} width="30" height="36" rx="8" />)}
+            </svg>
+            <h3>{title}</h3><p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wrap ov-end" aria-labelledby="end-title">
+      <h2 id="end-title">Want to be part of it?</h2>
+      <Cta />
+    </section>
+  </div>
+  <script>import '../../scripts/vision';</script>
+</Site>
