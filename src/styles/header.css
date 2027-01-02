@@ -1,13 +1,14 @@
-/* Header: an off-white tab that hangs from the hero's top edge and scrolls away with the page. */
-.site-header { position: relative; z-index: 10; width: fit-content; min-width: min(100% - 48px, 69vw); max-width: calc(100% - 48px); height: var(--nav); margin: 0 auto; padding: 4px 10px 0 14px; background: var(--paper); border-radius: 0 0 32px 32px; }
+/* Header: an off-white tab that hangs from the hero's top edge and scrolls away with the page.
+   --item is the height of the logo and button. --gap is the space left around them, the same on all four sides. */
+.site-header { --item: 44px; --gap: calc((var(--nav) - var(--item)) / 2); position: relative; z-index: 10; width: fit-content; min-width: min(100% - 48px, 69vw); max-width: calc(100% - 48px); height: var(--nav); margin: 0 auto; padding: var(--gap); background: var(--paper); border-radius: 0 0 calc(var(--nav) / 2) calc(var(--nav) / 2); }
 .site-header:has(+ main > .page) { filter: drop-shadow(0 6px 14px rgb(30 30 30 / .1)); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 100%; }
-.nav-cta { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: .9375rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.nav-cta { display: inline-flex; align-items: center; gap: 9px; min-height: var(--item); padding: 0 24px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: .9375rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; text-decoration: none; white-space: nowrap; }
 .nav-cta svg { flex: none; }
 .nav-cta:hover { background: rgb(30 30 30 / .85); }
-.logo { display: flex; align-items: center; min-height: 44px; width: 128px; }
-/* The logo file has wide empty margins. This crops them without touching the file. */
-.logo img { width: 100%; aspect-ratio: 2.75; object-fit: cover; object-position: 50% 53%; }
+/* The logo file has wide empty margins. This shows only the drawn part (828 by 295 of 1024), without touching the file. */
+.logo { flex: none; display: block; height: var(--item); aspect-ratio: 828 / 295; overflow: hidden; }
+.logo img { width: calc(100% * 1024 / 828); max-width: none; margin: calc(-100% * 386 / 828) 0 0 calc(-100% * 99 / 828); }
 .header-row nav { display: none; }
 
 /* Phone and tablet menu. Its two lines cross into an X while it is open. */
@@ -28,18 +29,20 @@
 
 @media (min-width: 900px) {
   :root { --nav: 4.75rem; }
-  .site-header { padding-inline: 20px 11px; }
-  .logo { width: 9.4rem; }
+  .site-header { --item: 2.75rem; }
 }
-@media (max-width: 380px) { .logo { width: 112px; } }
 @media (max-width: 480px) {
-  .site-header { padding-inline: 10px 8px; border-radius: 0 0 26px 26px; }
+  .logo { height: 36px; } /* leaves room for the button and the menu */
   .header-row { gap: 8px; }
   .header-row > .nav-cta { padding-inline: 15px; font-size: .875rem; }
   .header-row > .nav-cta svg { display: none; }
 }
+@media (max-width: 380px) {
+  .logo { height: 32px; }
+  .header-row > .nav-cta { padding-inline: 11px; }
+}
 /* Very narrow phones: the button moves out of the bar. It is still inside the menu. */
-@media (max-width: 350px) { .header-row > .nav-cta { display: none; } }
+@media (max-width: 354px) { .header-row > .nav-cta { display: none; } }
 /* The links need room beside the logo and the button. */
 @media (min-width: 1080px) {
   .header-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; }
